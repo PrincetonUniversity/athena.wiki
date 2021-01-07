@@ -35,7 +35,7 @@ For example, [`main.c`](https://github.com/PrincetonUniversity/Athena-Cversion/b
  * - usage()         - outputs help message and terminates execution          */
 ```
 
-However, [`main.cpp`](https://github.com/PrincetonUniversity/athena-public-version/blob/master/src/main.cpp) in `Athena++` utilizing the new/C++-style commenting block with `//` will not be rendered by `Doxygen` correctly. `Doxygen` recoginzes only the first line with `//!`.
+However, [`main.cpp`](https://github.com/PrincetonUniversity/athena-public-version/blob/master/src/main.cpp) in `Athena++` utilizing the new/C++-style commenting block with `//` will not be rendered by `Doxygen` correctly. `Doxygen` recognizes only the first line with `//!`.
 ```
 /////////////////////////////////// Athena++ Main Program ////////////////////////////////
 //! \file main.cpp
@@ -50,7 +50,7 @@ However, [`main.cpp`](https://github.com/PrincetonUniversity/athena-public-versi
 // 2014-2016.  Contributions from many others have continued to the present.
 //========================================================================================
 ```
-For the correct rendering, the commenting block should look like (see [`main.cpp`](https://github.com/PrincetonUniversity/athena/blob/doc/src/main.c) in the `doc` branch)
+For the correct rendering, the commenting block should look like this (see [`main.cpp`](https://github.com/PrincetonUniversity/athena/blob/doc/src/main.c) in the `doc` branch)
 ```
 //! \file main.cpp
 //! \brief Athena++ main program
@@ -63,22 +63,22 @@ For the correct rendering, the commenting block should look like (see [`main.cpp
 //! KITP by Jim Stone.  GR was implemented by Chris White and AMR by Kengo Tomida during
 //! 2014-2016.  Contributions from many others have continued to the present.
 ```
-Note that the blank line starting with `\\!` after `\brief` is necessary to separate the `brief` and `detailed` decription. Additional blank line separates paragraphs.
+Note that the blank line starting with `\\!` after `\brief` is necessary to separate the `brief` and `detailed` description. An additional blank line separates paragraphs.
 
 
 ## Recommended Commenting Style
 
-After reviewing the `Doxygen` manual (https://www.doxygen.nl/manual/index.html), we have a few recommendation to documenting the code.
+After reviewing the `Doxygen` manual (https://www.doxygen.nl/manual/index.html), we have a few recommendations for documenting the code.
 
 * Use `//!` for the comments to be recognized by `Doxygen`. See [Special Comment Blocks](https://www.doxygen.nl/manual/docblocks.html).
-* Document all functions at least using `//! \fn` and `//! \brief`. Without such [structural commands](https://www.doxygen.nl/manual/docblocks.html#structuralcommands), doxygen special comment blocks will find function, class, struct, enum, etc right next to the comment and attach the comment to it. 
-* Here's an important remark from the doxygen manual.
+* Document all functions at least using `//! \fn` and `//! \brief`. Without such [structural commands](https://www.doxygen.nl/manual/docblocks.html#structuralcommands), Doxygen special comment blocks will find function, class, struct, enum, etc right next to the comment and attach the comment to it. 
+* Here's an important remark from the Doxygen manual.
   **Let's repeat that, because it is often overlooked: to document global objects (functions, typedefs, enum, macros, etc), you must document the file in which they are defined.** In other words, there must at least be a 
   ```
   //! \file
   ```
 
-* Variables can also be docummented. Two example styles are possible
+* Variables can also be documented. Two example styles are possible
   ```
   //! description of variable
   int var;
@@ -108,5 +108,3 @@ to create the `doxyhtml/` folder and open
 doxyhtml/index.html
 ```
 file to browse the document page!
-
-The [`doc` branch](https://github.com/PrincetonUniversity/athena/tree/doc) is still under development.
