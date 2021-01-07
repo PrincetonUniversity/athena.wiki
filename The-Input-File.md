@@ -95,7 +95,7 @@ White space after the parameter name, after the `=`, and before the `#` characte
 * `<orbital_advection>` (optional) : parameters for orbital advection (see [[Orbital Advection]]), shearing box (see [[Shearing Box]]), and rotating system (see [[Rotating System]])
   * `OAorder` (optional) : method for orbital advection algorithm. Choices: 
     * `0` (*default*) : without orbital advection
-    * `1` : with orbital advection using 1st-order operator splitting (not recommended)
+    * `1` : with orbital advection using 1st-order operator splitting
     * `2` : with orbital advection using 2nd-order operator splitting
   * `qshear` (optional) : shear rate in shearing box
   * `Omega0` (optional) : orbital frequency in shearing box or angular velocity of the rotating system in cylindrical or spherical polar coordinates
