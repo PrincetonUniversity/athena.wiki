@@ -36,8 +36,8 @@ There are several **optional** parameters that can be set in the input file unde
 ```
 
   * `sts_integrator` (optional) : sts integration algorithm. Choices:
-    * `rkl1` (*default*) : first-order accurate RKL1 algorithm
-    * `rkl2` : second-order accurate RKL2 algorithm
+    * `rkl1` : first-order accurate RKL1 algorithm
+    * `rkl2` (*default*) : second-order accurate RKL2 algorithm
 
   * `dt_diagnostics` (optional) : output extra timestep diagnostic info to stdout (at every `ncycle_out` interval). Choices:
     * `-1` (*default*) : disabled
