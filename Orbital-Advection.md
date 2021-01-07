@@ -11,7 +11,7 @@ Parameter `OAorder` in the `<orbital_advection>` block is a flag for the orbital
     OAorder    = true     # 0: w/o OA, 1: w/ OA(1st), 2: w/ OA(2nd)
     Omega0     = 1.0      # orbital frequency
     qshear     = 1.5      # shearing rate
-    shboxcoord = 1        # 1: default x-y shear; 2: 2D x-z case 
+    shboxcoord = 1        # 1: default x-y shear; 2: 2D x-z shear 
 ```
 In the cylindrical and spherical polar coordinates, a positive value of the point source gravity `GM` in the `<problem>` block is needed. As an optional parameter, `Omega0` in the `<orbital_advection>` block leads the rotating frame at the angular velocity `Omega0` with the orbital advection. Then, the `<orbital_advection>` and `<problem>` blocks should be as follows:
 ```
