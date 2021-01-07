@@ -13,6 +13,7 @@ The following flags are available:
 * `outflow` : outflowing (zero-gradient) boundary condition
 * `reflecting` : reflecting boundary condition
 * `periodic` : periodic boundary condition
+* `shear_periodic` : shear-periodic boundary condition, available only for the x1-direction in shearing box (see [[Shearing Box]])
 * `polar` : geometric boundary condition at the pole, available only for the x2-direction in 3D spherical-polar and similar coordinates (see below)
 * `polar_wedge` : geometric boundary condition away from the pole, available only for the x2-direction in 2D and 3D (partial wedge in `x3` only) spherical-polar and similar coordinates (see below)
 * `user` : user-defined boundary condition
