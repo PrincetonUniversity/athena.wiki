@@ -4,7 +4,7 @@
 Nothing to do at the configuration for the shearing box.
 
 ### Input File
-The default shearing box setup requires the `x1` (radial) direction to be shearing periodic, i.e.<var> f (x, y, z)</var> = <var> f (x + L<sub>x</sub>, y - q<var>&Omega;</var><sub>0</sub> L <sub>x</sub>t, z)</var>, where <var>f (x, y, z)</var> is a given variable, <var>L<sub>x</sub></var> is the `x1` (radial) extent of the computational domain, <var>q</var> is the shearing rate, and <var>&Omega;</var><var><sub>0</sub></var> is the local orbital frequency. It also asks `x2`(azimuthal) direction to be exact periodic with uniform grid spacing. In order to achieve that, one has to change the `<mesh>` block as follows:
+The default shearing box setup requires the `x1` (radial) direction to be shearing periodic, i.e.<var> f (x, y, z)</var> = <var> f (x + L<sub>x</sub>, y - q<var>&Omega;</var><sub>0</sub> L <sub>x</sub>t, z)</var>, where <var>f (x, y, z)</var> is a given variable, <var>L<sub>x</sub></var> is the `x1` (radial) extent of the computational domain, <var>q</var> is the shearing rate, and <var>&Omega;</var><var><sub>0</sub></var> is the local orbital frequency. It also requires the `x2`(azimuthal) direction to be exactly periodic with uniform grid spacing. In order to achieve that, one has to change the `<mesh>` block as follows:
 ```
     <mesh>
     ix1_bc     = shear_periodic   # inner-X1 boundary flag
@@ -38,11 +38,11 @@ The 3D MRI/shwave test:
     > python configure.py -b --prob=hgb --flux=hlld --eos=isothermal 
 ```
 ### Performance
-Runs in the shearing box require additional computational cost compared to runs without the shearing box approximation. The cost comes from extra boundary calls and MPI communications of the sher periodic boundaries. We find only <var>~3%</var> slow down, when running 3D MHD problems of <var>64<sup>3</sup></var> grid points with MeshBlock size of <var>32<sup>3</sup></var>, with (`hgb.cpp`) and without (`shock_tube.cpp`) the shearing box boundary conditions. When compiling with the Intel compiler v18.0 and default optimization, and <var>8</var> processors are employed, the zone-cycles/second is <var>1.087 &times; 10<sup>7</sup></var> for the former while <var>1.115 &times; 10<sup>7</sup></var> for the latter.
+Runs in the shearing box require additional computational cost compared to runs without the shearing box approximation. The cost comes from extra boundary calls and MPI communications of the sher periodic boundaries. We find only <var>~3%</var> slow down, when running 3D MHD problems of <var>64<sup>3</sup></var> grid points with MeshBlock size of <var>32<sup>3</sup></var>, with (`hgb.cpp`) and without (`shock_tube.cpp`) the shearing box boundary conditions. When compiling with the Intel compiler v18.0 and default optimization, and <var>8</var> processes are employed, the zone-cycles/second is <var>1.087 &times; 10<sup>7</sup></var> for the former while <var>1.115 &times; 10<sup>7</sup></var> for the latter.
 
 ### Note
 * Passive scalar is available even in the shearing box.
-* AMR is prohibited and SMR is limited in the shearing box. When using SMR in the shearing box, all the meshblocks at same `z` facing the `x1` shear-periodic boundaries are required to have the same level.
+* AMR is prohibited and SMR is limited in the shearing box. When using SMR in the shearing box, all the meshblocks at the same `z` facing the `x1` shear-periodic boundaries are required to have the same level.
 * Orbital advection also works in the shearing box for `shboxcoord = 1`. See [[Orbital Advection]].
 * Both the PLM reconstructions (`time/xorder=2` or `time/xorder=2c`) and the PPM reconstructions (`time/xorder=3` or `time/xorder=3c`) are available in the shearing box. When giving `time/xorder=4`, however, the remapping in the shear periodic boundaries will be performed with only the 3rd-order spatial accuracy. 
 * Neither `time/integrator=rk4` nor `time/integrator=ssprk5_4` are allowed in the shearing box.
