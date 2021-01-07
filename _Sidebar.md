@@ -41,6 +41,7 @@
 * [[High-Order Methods]]
 * [[Super-Time-Stepping]]
 * [[Orbital Advection]]
+* [[Rotating System]]
 * [[Reading Data from External Files]]
 
 **Programmer Guide**
