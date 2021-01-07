@@ -42,7 +42,7 @@ Runs in the shearing box require additional computational cost compared to runs 
 
 ### Note
 * Passive scalar is available even in the shearing box.
-* AMR is prohibited and SMR is limited in the shearing box. When using SMR in the shearing box, all the meshblocks facing the `x1` shear_periodic boundaries are required to have the same level.
+* AMR is prohibited and SMR is limited in the shearing box. When using SMR in the shearing box, all the meshblocks at same `z` facing the `x1` shear-periodic boundaries are required to have the same level.
 * Orbital advection also works in the shearing box for `shboxcoord = 1`. See [[Orbital Advection]].
 * Both the PLM reconstructions (`time/xorder=2` or `time/xorder=2c`) and the PPM reconstructions (`time/xorder=3` or `time/xorder=3c`) are available in the shearing box. When giving `time/xorder=4`, however, the remapping in the shear periodic boundaries will be performed with only the 3rd-order spatial accuracy. 
 * Neither `time/integrator=rk4` nor `time/integrator=ssprk5_4` are allowed in the shearing box.
