@@ -147,3 +147,4 @@ Runs with the orbital advection require additional computational cost for each c
 * The orbital advection works with neither special relativity nor general relativity. 
 * Both the PLM reconstructions (`time/xorder=2` or `time/xorder=2c`) and the PPM reconstructions (`time/xorder=3` or `time/xorder=3c`) are available with the orbital advection. When giving `time/xorder=4`, however, the orbital remapping will be performed with only the 3rd-order spatial accuracy like the shear-periodic boundaries.
 * Neither `time/integrator=rk4` nor `time/integrator=ssprk5_4` are allowed with both the orbital advection and the mesh refinement.
+* When using orbital advection with STS, `OAorder=2` and `sts_integrator=rkl2` are recommended. 
