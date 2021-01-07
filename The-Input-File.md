@@ -92,6 +92,15 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * `gamma_max` (optional) : maximum Lorentz factor in SR and GR (default = 1000)
   * `rho_min, rho_pow, u_min, u_pow` (optional) : additional controls for density and internal energy floors used in GR
   * `rho_pmag_min`, `u_pmag_min` (optional) : limits on plasma sigma and beta used in MHD in SR and GR
+* `<turbulence>` (optional) : parameters for turbulence driver (see [[Turbulence Driver]])
+  * `dedt` (mandatory) : energy injection rate (for driven) or total energy (for decaying)
+  * `nlow` (optional) : cut-off wavenumber at low-k
+  * `nhigh` (optional) : cut-off wavenumber at high-k
+  * `expo` (optional) : power-law exponent of the power spectrum (P_v ~ k^{-expo})
+  * `tcorr` (mandatory for `turb_flag>1`) : correlation time for the OU process (both impulsive and continuous)
+  * `dtdrive` (mandatory for `turb_flag=2`) : time interval between perturbation (impulsive)
+  * `f_shear` (optional) : the ratio of the shear component
+  * `rseed` (optional) : seed for the random number. If negative, the seed will be automatically set (not reproducible). If non-negative, the seed will be set by hand (not recommended for `turb_flag=3`)
 * `<orbital_advection>` (optional) : parameters for orbital advection (see [[Orbital Advection]]), shearing box (see [[Shearing Box]]), and rotating system (see [[Rotating System]])
   * `OAorder` (optional) : method for orbital advection algorithm. Choices: 
     * `0` (*default*) : without orbital advection
