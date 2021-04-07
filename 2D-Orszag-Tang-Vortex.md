@@ -29,7 +29,7 @@ Your Athena++ distribution has now been configured with the following options:
 2\. Move into a working directory and copy the sample input file.
 ```
 > cd ~/work
-> cp ~/athena/inputs/mhd/athinput.orszag_tang .
+> cp ~/athena/inputs/mhd/athinput.orszag-tang .
 ```
 
 3\. Run the simulation.
