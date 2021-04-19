@@ -1,8 +1,6 @@
-Currently, the chemistry module is on the developing branch "chemistry_scalar". In order to use it, checkout the branch:
+Currently, the chemistry module is on the developing branch "chemistry_scalar". It is still under heavy development, and has not been fully tested nor completely compatible with the master branch. We are planning to merge the chemistry module into the master branch and publish a code paper in the near future.
 
-`$git checkout chemistry_scalar`
-
-Note that the chemistry module is not fully tested yet. Use it at your own risk, and report any problems to Munan Gong.
+**Right now, if you wish to use it, please first contact the author Munan Gong, munan@mpe.mpg.de.**
 
 # Formulation
 ![](https://i.imgur.com/ZHGBPJp.png)
