@@ -1,5 +1,5 @@
 ### Self-Gravity with FFT
-A new `Gravity` class is constructed as a member of `MeshBlock`. The `Gravity` class contains the gravitational potential array `phi`. For the FFT gravity solver, the boundary condition is also separately set for `phi` (which is unnecessary for the multigrid gravity solver; see [[Self-Gravity with Multigrid]]).
+A new `Gravity` class is constructed as a member of `MeshBlock`. The `Gravity` class contains the gravitational potential array `phi`. For the FFT gravity solver, the boundary condition is also separately set for `phi`.
 
 When self-gravity is enabled, `phi` is automatically included in any [[Outputs]] that include either the `prim` or `cons` variables. Alternatively, it can be explicitly included in the `variable` field as `phi`.
 
