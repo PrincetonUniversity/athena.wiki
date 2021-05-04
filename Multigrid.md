@@ -12,7 +12,7 @@ Multigrid is a general class of algorithms to solve partial differential equatio
 * OpenMP support is poorly tested.
 * Currently it works only in 3D Cartesian coordinates.
 * Each cell size must be cubic and mesh spacing must be uniform.
-* `MeshBlock` size must be power of 2.
+* The `MeshBlock` size must be power of 2 and same for all the directions.
 * The root grid size does not have to be power of 2, but is most efficient if so.
 * (Up to) Second-order accurate.
 * Currently incompatible with some modules including shearing box.
