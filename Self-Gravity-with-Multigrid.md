@@ -30,7 +30,7 @@ ix2_bc          = periodic  # Inner X2 boundary condition
 ox2_bc          = periodic  # Outer X2 boundary condition
 ix3_bc          = periodic  # Inner X3 boundary condition
 ox3_bc          = periodic  # Outer X3 boundary condition
-#mporder        = 4         # order of multipole expansion, 2 or 4
+mporder        = 4         # order of multipole expansion, 2 or 4
 ```
 
 ### Solver parameters
@@ -51,7 +51,7 @@ The `ix?_bc` and `ox?_bc` parameters specify the boundary conditions, similar to
 The `multipole` boundary condition uses multipole expansion to realize isolated (also called "free" or "vacuum") boundary conditions, i.e. there is no other mass outside the box and the potential approaches zero at infinity. To use this, the `mporder` parameter must be set. Currently, `mporder = 2` (upto quadrapole) and `mporder = 4` (upto hexadecapole) are implemented. The code assumes that the origin of the multipole expansion is the zero point of the coordinates, (x, y, z) = (0.0, 0.0, 0.0), and the code calculates the dipole moment instead of shifting the origin to the center of mass. To achieve better accuracy of the expansion, it is better to have a large box and put boundaries away from the region of interest as far as possible.
 
 
-### Source mask function
+## Source mask function
 In some simulations, particularly whith the multipole boundary condition, the mass near boundaries can affect the solution. For example, to simulate a spherical cloud in a Cartesian box, the gas mass near the corners of the simulation box can produce higher order multipole moments. This is not desirable in some simulations. To suppress this, one can manipulate the source (density) distribution using a source mask function. To use this feature, define the mask function and enroll it in a problem generator file as follows:
 
 ```
