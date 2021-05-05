@@ -64,9 +64,9 @@ void srcmask(AthenaArray<Real> &src, int is, int ie, int js, int je,
       Real y = coord.x2v(j);
       for (int i=is; i<=ie; ++i) {
         Real x = coord.x1v(i);
-        Real r = sqrt(x*x + y*y + z*z);
+        Real r = std::sqrt(x*x + y*y + z*z);
         if (r > maskr)
-          src_(k, j, i) = 0.0;
+          src(k, j, i) = 0.0;
       }
     }
   }
