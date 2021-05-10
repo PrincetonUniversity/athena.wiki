@@ -16,6 +16,4 @@ In addition, this version supports the following grid and algorithm options:
 
 ### Learn More
 
-Documentation is provided using the wiki pages.
-
-See [[the Athena++ website|http://princetonuniversity.github.io/athena/]] for additional supporting material (like test suites, performance metrics, etc.).
+Documentation is provided using these wiki pages.
