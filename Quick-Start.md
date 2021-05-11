@@ -1,8 +1,8 @@
 ### Download the Code
 
-You can download the latest public version on [[the Github repository|https://github.com/PrincetonUniversity/athena-public-version/]]. You can download the code from the repository using any Git client. To download the code using the standard git clone, type:
+You can download the latest version on [[the GitHub repository|https://github.com/PrincetonUniversity/athena/]]. You can download the code from the repository using any Git client. To download the code using the standard git clone, type:
 
-    > git clone https://github.com/PrincetonUniversity/athena-public-version
+    > git clone https://github.com/PrincetonUniversity/athena
 
 To retrieve the latest update, move into the code directory and type:
 
