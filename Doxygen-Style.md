@@ -35,7 +35,7 @@ For example, [`main.c`](https://github.com/PrincetonUniversity/Athena-Cversion/b
  * - usage()         - outputs help message and terminates execution          */
 ```
 
-However, [`main.cpp`](https://github.com/PrincetonUniversity/athena-public-version/blob/master/src/main.cpp) in `Athena++` utilizing the new/C++-style commenting block with `//` will not be rendered by `Doxygen` correctly. `Doxygen` recognizes only the first line with `//!`.
+However, [`main.cpp`](https://github.com/PrincetonUniversity/athena/blob/master/src/main.cpp) in `Athena++` utilizing the new/C++-style commenting block with `//` will not be rendered by `Doxygen` correctly. `Doxygen` recognizes only the first line with `//!`.
 ```
 /////////////////////////////////// Athena++ Main Program ////////////////////////////////
 //! \file main.cpp

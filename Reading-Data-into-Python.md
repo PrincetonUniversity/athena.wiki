@@ -133,5 +133,5 @@ rho_uniform_restricted = athena_read.restrict_like(data_uniform['rho'], data_ref
 rho_error = np.mean(abs(data_refinement['rho'] - rho_uniform_restricted))
 ```
 
-  [1]: https://github.com/PrincetonUniversity/athena-public-version/blob/master/vis/python/athena_read.py
-  [2]: https://github.com/PrincetonUniversity/athena-public-version/blob/master/vis/vtk/join_vtk%2B%2B.c
+  [1]: https://github.com/PrincetonUniversity/athena/blob/master/vis/python/athena_read.py
+  [2]: https://github.com/PrincetonUniversity/athena/blob/master/vis/vtk/join_vtk%2B%2B.c

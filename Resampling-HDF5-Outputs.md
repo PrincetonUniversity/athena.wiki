@@ -30,5 +30,5 @@ If a refinement level is forced with `--level` to be less than the maximum refin
 
 The new HDF5 file will internally consist of a single MeshBlock covering the entire domain. The format is the same as the [[HDF5 format produced by Athena++|HDF5-Format]], with the exception that datasets are not preserved if the `--quantities` option is used. In this case the only cell-centered dataset present will be called `"quantities"`, and all variables will be inside this dataset.
 
-  [1]: https://github.com/PrincetonUniversity/athena-public-version/blob/master/vis/python/uniform.py
+  [1]: https://github.com/PrincetonUniversity/athena/blob/master/vis/python/uniform.py
   [2]: Reading-data-into-Python#athdffilename-datanone-quantitiesnone-level0-subsamplefalse-fast_restrictfalse-vol_funcnone-vol_paramsnone
