@@ -4,7 +4,7 @@ Athena++ is a complete re-write of the Athena astrophysical magnetohydrodynamics
 
 The code is freely available to the community.  New features are always under development, and will be made public once they are thoroughly tested.
 
-The current public version supports the following physics:
+The current version supports the following physics:
 * compressible hydrodynamics and MHD in 1D, 2D, and 3D;
 * special and general relativistic hydrodynamics and MHD.
 
