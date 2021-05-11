@@ -12,7 +12,7 @@ Continuous integration for the Athena++ private GitHub repository is currently p
 - All tests in the [[Regression Testing]] framework to check code functionality
 - C++ and Python code <a href="https://en.wikipedia.org/wiki/Lint_(software)">linters</a> to confirm that conventions in the [[Style Guide]] are obeyed
 
-In order to test as many potential user environments as possible, these test are repeated using a mix of compilers and library versions. All CI-specific files are located in `tst/ci/` folder and the `.travis.yml` hidden file in the root directory. All CI files are automatically excluded from the public version of the code when releases are created using the scripts in `pub/` directory (which is also excluded from public releases).
+In order to test as many potential user environments as possible, these test are repeated using a mix of compilers and library versions. All CI-specific files are located in `tst/ci/` folder and the `.travis.yml` hidden file in the root directory. 
 
 Builds are triggered on both platforms whenever:
 1. A pull request targeting the `master` branch is opened or updated with new commits
