@@ -44,7 +44,7 @@ Another interesting regression test is the convergence test (Figure above, regre
 Sample input files can be found in the `athena/input/chemistry/` directory.
 
 ## output
-The output names are related to the species names set in the chemistry network. For example, for a species with the name 'H2', in the vtk and hdf5 output, the conservative scalar will be 'sH2', and the primitive scalar (relative abundance Ci) will be 'rH2'. In the history output, the total mass will be 'H2'. Currently, restart output is not yet implemented.
+The output names are related to the species names set in the chemistry network. For example, for a species with the name 'H2', in the vtk and hdf5 output, the conservative scalar will be 'sH2', and the primitive scalar (relative abundance Ci) will be 'rH2'. In the history output, the total mass will be 'H2'. 
 
 # write your own chemistry network
 See example of `H2.hpp` and `H2.cpp` in the directory `athena/src/chemistry/network/`. You must also add the configure option and number of species in the `configure.py` file.
