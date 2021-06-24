@@ -140,16 +140,16 @@ While `cpplint.py` accepts a variety of option flags at the command line, it als
 
 A similar setup is used to check [[Python Style]] in the CI framework.
 
-The `cpplint_athena.sh` Bash script, also stored in the `tst/style/` directory, automatically pipes the appropriate C++ files in `src/` to both `cpplint.py` and additional style checks created specifically for Athena++ source code management, including:
+The `check_athena_cpp_style.sh` Bash script, also stored in the `tst/style/` directory, automatically pipes the appropriate C++ files in `src/` to both `cpplint.py` and additional style checks created specifically for Athena++ source code management, including:
 * All `std::sqrt()` and `std::cbrt()` function calls reside in the `std::`, not global, namespace
 * No tab characters are used
 
-Note, `cpplint_athena.sh` skips files in `src/fft/plimpton/`, containing [Plimpton's library](http://www.sandia.gov/~sjplimp/docs/fft/README.html) source code packaged with Athena++ for parallel [[FFT]] capabilities.
+Note, `check_athena_cpp_style.sh` skips files in `src/fft/plimpton/`, containing [Plimpton's library](http://www.sandia.gov/~sjplimp/docs/fft/README.html) source code packaged with Athena++ for parallel [[FFT]] capabilities.
 
 Users are encouraged to use the linter wrapper script to check their modifications for any C++ style violations before sharing their local changes. The script must be invoked from the directory in which it resides:
 ```
 cd tst/style/
-./cpplint_athena.sh
+./check_athena_cpp_style.sh
 ```
 
 Special comments can be added to the end of any line in the `.cpp`, `.hpp` files:
