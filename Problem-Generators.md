@@ -74,7 +74,7 @@ Real beta = pin->GetReal("problem", "beta");
 ```
 And if you want to set a default value if no value is specified in the input file,
 ```c++
-Real beta = pin->GetReal("problem", "beta", 1000.0);
+Real beta = pin->GetOrAddReal("problem", "beta", 1000.0);
 ```
 For details, again, see the Programmer Guide and sample files in the `src/pgen` directory.
 
