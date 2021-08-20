@@ -58,7 +58,9 @@ An MHD torus problem (similar to Stone & Pringle 2001) in spherical-polar coordi
     > python configure.py --prob sphtorus --coord spherical_polar -b --flux hlld --cxx icc -mpi -omp -hdf5
 
 #### Recommended options
-While Athena++ supports many different algorithms, some are better than others.  For hydrodynamics without magnetic fields, we recommend the HLLC (`hllc`) or Roe's (`roe`) approximate Riemann solvers, because they are more accurate. For MHD, either the HLLD (`hlld`) or Roe's solver are recommended.  The HLLD solver is almost as accurate as Roe's, but it is somewhat faster and more robust in most situations.
+While Athena++ supports many different algorithms, some are better than others.  For hydrodynamics without magnetic fields, we recommend the HLLC (`hllc`) or Roe's (`roe`) approximate Riemann solvers, because they are more accurate. For MHD, either the HLLD (`hlld`) or Roe's solver are recommended.  The HLLD solver is almost as accurate as Roe's, but it is somewhat faster and more robust in most situations. If your simulation is very severe and requires a very stable solver, try HLLE. 
+
+In simulations where strong shocks aligned to the grid structure exist, odd-even perturbations can unphysically grow (see the Quirk test in `src/pgen/quirk.cpp`). This is called the Carbuncle phenomenon, and high-resolution schemes such as Roe, HLLC and HLLD suffer from it.  We offer the newly-proposed Low-dissipation HLLC(hydro, `lhllc`) / HLLD(MHD, `lhlld`) solvers (Minoshima and Miyoshi 2021). These solvers are free from the Carbuncle phenomenon, and the behavior in the subsonic regime is also improved.
 
 #### Major changes from Athena 4.2
 * \+ OpenMP parallelization
