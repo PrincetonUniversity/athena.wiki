@@ -49,4 +49,6 @@ The output names are related to the species names set in the chemistry network. 
 # write your own chemistry network
 See example of `H2.hpp` and `H2.cpp` in the directory `athena/src/chemistry/network/`. You must also add the configure option and number of species in the `configure.py` file.
 
+## timestep
+Currently, the chemical timestep is the same as the hydro timestep: the ODE solver advances the chemical abundances and energy for a single hydro timestep. Note that the ODE solver itself uses sub-cycling to make sure the solution converges, but this process is hidden from the user. In some applications, the user may want to limit the hydro timestep so that some chemical abundance or gas temperature does not change too much in a single timestep. Because this very much depends on the application, we leave the implementation to the user, and do not provide a general chemical timescale estimation. The user can [provide timestep criteria in the problem generator](https://github.com/PrincetonUniversity/athena/wiki/Problem-Generators#user-defined-time-step).
 
