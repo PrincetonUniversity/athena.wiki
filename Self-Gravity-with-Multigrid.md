@@ -15,7 +15,7 @@ Optionally you can enable MPI parallelization with `-mpi`. OpenMP parallelizatio
 
 
 ## Setting and input parameters
-For simulations with self-gravity, the gravitational constant G or 4&Pi;G must be set in the problem generator file (e.g. in `Mesh::InitMeshData`) using the `Mesh::SetGravityConstant` or `Mesh::SetFourPiG` function. The value must be correctly scaled with the units of other physical quantities. This design enables a user to change the constant later during the simulation, for example, to set up the initial condition without gravity and then turns it on later. In `poisson.cpp`, this value is read from `<problem> four_pi_G` in the input file. 
+For simulations with self-gravity, the gravitational constant G or 4&pi;G must be set in the problem generator file (e.g. in `Mesh::InitMeshData`) using the `Mesh::SetGravityConstant` or `Mesh::SetFourPiG` function. The value must be correctly scaled with the units of other physical quantities. This design enables a user to change the constant later during the simulation, for example, to set up the initial condition without gravity and then turns it on later. In `poisson.cpp`, this value is read from `<problem> four_pi_G` in the input file. 
 
 The parameters for the gravity solver are set in the `<gravity>` block. 
 ```
