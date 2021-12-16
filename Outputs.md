@@ -25,7 +25,7 @@ Data output in Athena++ is controlled by the `<output[n]>` blocks in the input f
 * `orbital_system` (optional) : output in the orbital system when using orbital advection (default = `false`).
 
 #### Output Variables
-Either a single variable or a set (`cons` vs. `prim` vs. ...) of variables can be specified in the variable field. However, only one of the following (case-sensitive) values can be used in the `variable` field for a single output block:
+A single variable, a set (`cons` vs. `prim` vs. ...) of variables, or a combination of both can be specified in the variable field. To select multiple variables, a list of variables separated by a single comma `,` should be provided (e.g., to select conservative density and pressure, use `D,p`). Note that the values below are case-sensitive:
 * `prim` : primitive variables (density, velocities, pressure, and cell-centered magnetic fields)
 * `cons` : conserved variables (density, momenta, total energy, and cell-centered magnetic fields)
 * `d` : primitive (rest-frame) gas density
