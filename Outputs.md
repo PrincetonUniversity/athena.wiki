@@ -13,7 +13,8 @@ Data output in Athena++ is controlled by the `<output[n]>` blocks in the input f
 #### Description of Output Block Parameters
 * `file_type` (mandatory) : output format (see below)
 * `variable` (depends; mandatory, except for `.rst` and `.hst`): output variable (see below)
-* `dt` (mandatory) : time interval between outputs
+* `dt` (dt or dcycle is mandatory) : time interval between outputs
+* `dcycle` (dt or dcycle is mandatory) : cycle interval between outputs
 * `data_format` (optional; used only for `.tab` and `.hst`) : format specifier string used for writing data (e.g. `%12.5e`)
 * `id` (optional) : output ID string used in file names (default = `out[n]`)
 * `x[1,2,3]_slice` (optional) : sliced output at specified position
