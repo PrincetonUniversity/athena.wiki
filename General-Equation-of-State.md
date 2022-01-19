@@ -28,9 +28,8 @@ where `dens_pow` is set in the input file (default=-1), "Log" is implicitly base
     eos_file_type   = ascii              # Specify EOS table file type [ascii,binary,hdf5]
     eos_read_ratios = true               # Table file specifies ratios between different
                                          # variables, e.g e/rho vs p/rho (default=true)
-    eos_rho_unit    = 1.0                # Table unit/sim unit for mass density (default=1.0)
-    eos_egas_unit   = 1.0                # Table unit/sim unit for internal energy density 
-                                         # (default=1.0)
+    eos_rho_unit    = 1.0  # rho (in sim units) * eos_rho_unit = rho (in table units)
+    eos_egas_unit   = 1.0  # Similar to eos_rho_unit. Both default to 1.0
 
 There are three file types that can be read in: ascii table, raw binary, and hdf5. The `eos_read_ratios` option allows for the different first independent variables (e/rho, p/rho, h/rho) to have different normalisations compared to each other. If the default/specified range for the first independent variable is `[min, max]` then the range for field `i` is `[ratio[i]*min, ratio[i]*max]`. The primary inclusion for this option is to allow the different fields to cover the same parameter space for a table that is asymptotically ideal. When `eos_read_ratios` is `false` then the ratios are set to 1, making the min/max values for `e/rho`, `p/rho`, `h/rho` the same.
 
