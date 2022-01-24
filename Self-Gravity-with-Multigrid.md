@@ -30,7 +30,8 @@ ix2_bc          = periodic  # Inner X2 boundary condition
 ox2_bc          = periodic  # Outer X2 boundary condition
 ix3_bc          = periodic  # Inner X3 boundary condition
 ox3_bc          = periodic  # Outer X3 boundary condition
-mporder        = 4         # order of multipole expansion, 2 or 4
+mporder         = 4         # order of multipole expansion, 2 or 4
+nodipole        = false     # set true to set dipole to zero
 ```
 
 ### Solver parameters
@@ -50,6 +51,7 @@ The `ix?_bc` and `ox?_bc` parameters specify the boundary conditions, similar to
 
 The `multipole` boundary condition uses multipole expansion to realize isolated (also called "free" or "vacuum") boundary conditions, i.e. there is no other mass outside the box and the potential approaches zero at infinity. To use this, the `mporder` parameter must be set. Currently, `mporder = 2` (upto quadrapole) and `mporder = 4` (upto hexadecapole) are implemented. The code assumes that the origin of the multipole expansion is the zero point of the coordinates, (x, y, z) = (0.0, 0.0, 0.0), and the code calculates the dipole moment instead of shifting the origin to the center of mass. To achieve better accuracy of the expansion, it is better to have a large box and put boundaries away from the region of interest as far as possible.
 
+If the system is truly symmetric and there is no dipole moment, the center of mass should not move. However, the multipole calculation numerically produces tiny but non-zero dipole moment. In long-term and high-resolution simulations, this effect can be visible. When the `nodipole` parameter is true (false by default), the code ignores the dipole moment in the multipole boundary conditions. This helps keeping the center of mass. Obviously, one should not use this feature when there is physically non-zero dipole in the system.
 
 ## Source mask function
 In some simulations, particularly whith the multipole boundary condition, the mass near boundaries can affect the solution. For example, to simulate a spherical cloud in a Cartesian box, the gas mass near the corners of the simulation box can produce higher order multipole moments. This is not desirable in some simulations. To suppress this, one can manipulate the source (density) distribution using a source mask function. To use this feature, define the mask function and enroll it in a problem generator file as follows:
