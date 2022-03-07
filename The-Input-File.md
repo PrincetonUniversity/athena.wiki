@@ -25,7 +25,8 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * `problem_id` (**mandatory**) : used in the output file names
 * `<output[n]>` (optional) : output information (`[n]` is an integer)
   * `file_type` (**mandatory**) : file type (`vtk`, `hdf5`, `rst`, etc.; see [[Outputs]])
-  * `dt` (**mandatory**) : output interval in computing time
+  * `dt` (dt or dcycle is **mandatory**) : output interval in computing time
+  * `dcycle` (dt or dcycle is **mandatory**) : output interval in cycles
   * `variable` (depends) : variable(s) to be output (see [[Outputs]])
   * `data_format` (optional; used only for `.tab` and `.hst`) : format specifier string used for writing data (e.g. `%12.5e`)
   * `id` (optional) : output ID used in file names (default = `out[n]`)
