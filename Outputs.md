@@ -93,6 +93,8 @@ To restart a simulation, simply specify a restarting file using the `-r` option 
 ```
 Note that you can change the number of MPI processes when you restart, as long as the number of MPI processes is fewer than that of MeshBlocks. This is useful for AMR simulations, when many refinement levels are created as simulations proceed.
 
+Modern supercomputers typically use parallel file systems. You may need to tune some parameters to achieve optimal IO performance. For details, refer to documentation of your system.
+
 ### File Names
 For serial output formats (Formatted table and VTK), one file is created for each MeshBlock per every output timestep. Output filenames follow the convention
 ```
