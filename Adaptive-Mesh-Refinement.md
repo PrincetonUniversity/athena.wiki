@@ -38,9 +38,9 @@ Then this function has to be enrolled in the `Mesh::InitUserMeshData` function i
 ```c++
   void Mesh::InitUserMeshData(ParameterInput *pin)
   {
-    EnrollUserBoundaryFunction(INNER_X1, DMRInnerX1);
-    EnrollUserBoundaryFunction(INNER_X2, DMRInnerX2);
-    EnrollUserBoundaryFunction(OUTER_X2, DMROuterX2);
+    EnrollUserBoundaryFunction(BoundaryFace::inner_x1, DMRInnerX1);
+    EnrollUserBoundaryFunction(BoundaryFace::inner_x2, DMRInnerX2);
+    EnrollUserBoundaryFunction(BoundaryFace::outer_x2, DMROuterX2);
     if(adaptive==true)
       EnrollUserRefinementCondition(RefinementCondition);
   }
