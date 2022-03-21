@@ -22,6 +22,7 @@ The parameters for the gravity solver are set in the `<gravity>` block.
 <gravity>
 mgmode          = FMG       # set the solver mode: FMG or MGI
 threshold       = 0.0       # set the convergence threshold
+niteration      = 10        # set the number of iterations
 output_defect   = true      # output the defect
 fill_ghost      = true      # fill all ghost cells
 ix1_bc          = periodic  # Inner X1 boundary condition
@@ -35,7 +36,7 @@ nodipole        = false     # set true to set dipole to zero
 ```
 
 ### Solver parameters
-The `mgmode` parameter specifies the solver mode (see [[Multigrid]]), where FMG is the full multigrid algorithm and MGI is the standard V-cycle iterations. FMG is generally recommended for both robustness and efficiency. `threshold` controls the accuracy of the solution and when the iterations stop. This value must be carefully chosen according to each problem. While `threshold = 0.0` makes the code iterate until it reaches saturation, it is not always necessary. On the other hand, the code stops after the first FMG sweep if a large threshold value is set. This may work for some problems, but high-frequency noises arising from the red-black iteration pattern may become visible, particularly in long-term simulations. So it is recommended to set a reasonable value according to your simulation setup.
+The `mgmode` parameter specifies the solver mode (see [[Multigrid]]), where FMG is the full multigrid algorithm and MGI is the standard V-cycle iterations. FMG is generally recommended for both robustness and efficiency. `threshold` controls the accuracy of the solution and when the iterations stop. This value must be carefully chosen according to each problem. While `threshold = 0.0` makes the code iterate until it reaches saturation, it is not always necessary. On the other hand, the code stops after the first FMG sweep if a large threshold value is set. This may work for some problems, but high-frequency noises arising from the red-black iteration pattern may become visible, particularly in long-term simulations. So it is recommended to set a reasonable value according to your simulation setup. Alternatively, you can set `niteration` to apply the fixed number of V-cycle iterations. You may need to experimentally determine the appropriate threshold or number of iterations to achieve required accuracy for your simulations.
 
 As explained in [[Multigrid]], the MeshBlock size must be power of 2, i.e. the `<meshblock> nx?` parameters must be 2<sup>n</sup>. There is no other restriction regarding the Mesh structure and parallelization. The code works with mesh refinement without any additional setting.
 
