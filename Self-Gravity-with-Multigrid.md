@@ -1,4 +1,4 @@
-*(Important notice: Currently the Multigrid solver is in the beta test phase and available only in the `multigrid` branch. It is not officially guaranteed to work until it is merged into the `master` branch. If you want to use this solver in your work before the official release, please contact the developer @tomidakn .)*
+**(Important notice: Currently the Multigrid solver is in the beta test phase and available only in the `multigrid` branch. It is not officially guaranteed to work until it is merged into the `master` branch. If you want to use this solver in your work before the official release, please contact the developer @tomidakn .)**
 
 In this page, practical usage of the Multigrid self-gravity module is explained. For the details of the Multigrid algorithm, please see [[Multigrid]]. Also, for the other gravity solver using [[FFT]], see [[Self-Gravity with FFT]].
 
@@ -32,6 +32,10 @@ ox2_bc          = periodic  # Outer X2 boundary condition
 ix3_bc          = periodic  # Inner X3 boundary condition
 ox3_bc          = periodic  # Outer X3 boundary condition
 mporder         = 4         # order of multipole expansion, 2 or 4
+auto_mporigin   = true      # automatically set the origin of multipole expansion
+mporigin_x1     = 0.0       # X1 position of the origin of multipole expansion
+mporigin_x2     = 0.0       # X2 position of the origin of multipole expansion
+mporigin_x3     = 0.0       # X3 position of the origin of multipole expansion
 nodipole        = false     # set true to set dipole to zero
 ```
 
@@ -50,9 +54,11 @@ The current implementation of the Multigrid solver uses one ghost cell on each s
 ### Boundary conditions
 The `ix?_bc` and `ox?_bc` parameters specify the boundary conditions, similar to the boundary conditions for hydrodynamics. Currently, `periodic`, `zerograd`, `zerofixed`, `multipole` and `user` are supported. Note that, although the `zerograd` and `zerofixed` conditions are implemented, these are very naive boundary conditions and they do not necessarily behave as expected.
 
-The `multipole` boundary condition uses multipole expansion to realize isolated (also called "free" or "vacuum") boundary conditions, i.e. there is no other mass outside the box and the potential approaches zero at infinity. To use this, the `mporder` parameter must be set. Currently, `mporder = 2` (upto quadrapole) and `mporder = 4` (upto hexadecapole) are implemented. The code assumes that the origin of the multipole expansion is the zero point of the coordinates, (x, y, z) = (0.0, 0.0, 0.0), and the code calculates the dipole moment instead of shifting the origin to the center of mass. To achieve better accuracy of the expansion, it is better to have a large box and put boundaries away from the region of interest as far as possible.
+The `multipole` boundary condition uses multipole expansion to realize isolated (also called "free" or "vacuum") boundary conditions, i.e. there is no other mass outside the box and the potential approaches zero at infinity. To use this, the `mporder` parameter must be set. Currently, `mporder = 2` (upto quadrapole) and `mporder = 4` (upto hexadecapole) are implemented.
 
-If the system is truly symmetric and there is no dipole moment, the center of mass should not move. However, the multipole calculation numerically produces tiny but non-zero dipole moment. In long-term and high-resolution simulations, this effect can be visible. When the `nodipole` parameter is true (false by default), the code ignores the dipole moment in the multipole boundary conditions. This helps keeping the center of mass. Obviously, one should not use this feature when there is physically non-zero dipole in the system.
+By default (`auto_mporigin = true`), the center of mass **from the previous self-gravity calculation** is used as the origin of the multipole expansion. The previous center of mass is not exactly the same as the current center of mass, but usually it should be accurate enough. This implementation is chosen for performance, to save additional global communication for calculating the center of mass. Alternatively, one can specify the origin of the multipole expansion using the `mporigin_x?` parameters. The origin must be explicitly set when `auto_mporigin = false`. The `mporigin_x1` parameters are also used in the very first self-gravity calculation, but these are optional and default position is (x,y,z) = (0, 0, 0) when `auto_mporigin = true`. The solver calculates the dipole moment even with `auto_mporigin = true`. To achieve better accuracy of the expansion, it is recommended to have a large box and put boundaries away from the region of interest as far as possible. Use of an appropriate source mask function can be also helpful (see below).
+
+If the system is truly symmetric and there is no dipole moment, the center of mass should not move. However, the multipole calculation numerically produces tiny but non-zero dipole moment. In long-term and high-resolution simulations, this effect can be visible. When the `nodipole` parameter is true (false by default), the code ignores the dipole moment in the multipole boundary conditions. This helps keeping the center of mass. Obviously, one should not use this feature when there is physically non-zero dipole in the system. Also, one has to explicitly set `auto_mporigin = false` and `the mporigin_x? parameters` to use the `nodipole` option because the center of mass is calculated from the dipole moment.
 
 ## Source mask function
 In some simulations, particularly whith the multipole boundary condition, the mass near boundaries can affect the solution. For example, to simulate a spherical cloud in a Cartesian box, the gas mass near the corners of the simulation box can produce higher order multipole moments. This is not desirable in some simulations. To suppress this, one can manipulate the source (density) distribution using a source mask function. To use this feature, define the mask function and enroll it in a problem generator file as follows:
