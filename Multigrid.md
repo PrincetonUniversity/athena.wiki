@@ -1,5 +1,5 @@
 ## Multigrid Solver
-*(Important notice: Currently the Multigrid solver is in the beta test phase and available only in the `multigrid` branch. It is not officially guaranteed to work until it is merged into the `master` branch. If you want to use this solver in your work before the official release, please contact the developer @tomidakn .)*
+**(Important notice: Currently the Multigrid solver is in the beta test phase and available only in the `multigrid` branch. It is not officially guaranteed to work until it is merged into the `master` branch. If you want to use this solver in your work before the official release, please contact the developer @tomidakn .)**
 
 Multigrid is a general class of algorithms to solve partial differential equations, elliptic and parabolic ones such as Poisson's equation for self-gravity and diffusion-like equations in particular. Among many variants of Multigrid solvers, Athena++ adopts a simple geometric Multigrid using cell-centered discretization. To learn practical usage with self-gravity, see [[Self-Gravity with Multigrid]].
 
