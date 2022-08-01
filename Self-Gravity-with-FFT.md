@@ -32,3 +32,6 @@ Since we have switched back to the source term implementation, we do not need to
 > ./configure.py --prob=poisson -fft --grav=fft
 > ./athena -i ../inputs/hydro/athinput.poisson 
 ```
+
+## Source term approach
+Updates to momenta and total energy due to self-gravity are added via source terms, not via the divergence of a gravitational stress tensor or gravitational energy "flux", respectively. Source terms are added following the prescription detailed in [MHG2020](https://arxiv.org/abs/2012.01340), with the exception that the energy source term does not use the time-averaged gravitational potential. With this simplification, total energy is not conserved to round-off error. Momentum conservation is determined by the accuracy of the gravitational potential.
