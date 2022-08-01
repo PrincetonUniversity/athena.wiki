@@ -11,9 +11,6 @@ A new `FFTGravityDriver` class is constructed and solves Poisson's equation usin
 5. retrieve the real part of the FFT output, and store in the gravitational potential array `phi`
 6. call gravity tasklist to send/receive boundary values
 
-The momentum source term due to the gravitational force is included in the flux calculation by adding the gravitational tensor. See `athena/src/hydro/gravity_fluxes.cpp`.
-
-The energy source term due to the gravitational energy flux is separately added as a source term. See `athena/src/hydro/srcterm/gravity.cpp`.
 
 The gravitational constant (`four_pi_G`) should be set in `Mesh::InitMeshData` using `SetGravityConstant` or `SetFourPiG` function.
 
