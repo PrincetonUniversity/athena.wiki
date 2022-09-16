@@ -33,7 +33,8 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * `x?_slice` (optional) :  sliced output in orthogonal directions at the specified position (`? = 1, 2, or 3`)
   * `ghost_zones` (optional) : include boundary ghost cells in output (default = `false`)
   * `cartesian_vector` (optional) : add vector variables converted into Cartesian coordinates (default = `false`)
-  * `next_time` (optional)  : override the time for the end first output interval `dt`
+  * `next_time` (optional)  : earliest time the simulation must reach (or exceed) before the next output is written; the behavior is undefined if `next_time` is earlier than either 1) `time/start_time` for an initial, non-restart run 2) or the time stored in the restart file for a restart run (default = `time/start_time` to write the initial condition for a non-restart run)
+  * `file_number` (optional) : number by which the next output is labeled (default: 0; should satisfy 0 ≤ `file_number` ≤ 99999)
 * `<time>` (**mandatory**) : the CFL number and limit of the simulation
   * `cfl_number` (**mandatory**) : the Courant, Friedrichs, & Lewy (CFL) Number
   * `nlim` (**mandatory**) : time step limit (-1 = infinity)
