@@ -1,10 +1,9 @@
-**(Important notice: Currently the Multigrid solver is in the beta test phase and available only in the `multigrid` branch. It is not officially guaranteed to work until it is merged into the `master` branch. If you want to use this solver in your work before the official release, please contact the developer @tomidakn .)**
 
 In this page, practical usage of the Multigrid self-gravity module is explained. For the details of the Multigrid algorithm, please see [[Multigrid]]. Also, for the other gravity solver using [[FFT]], see [[Self-Gravity with FFT]].
 
 
 ## Configuration and compilation
-To enable the Multigrid self-gravity sovler, simply configure the code with the `--grav mg` option. In the `pgen` directory, two sample codes are provided: `poisson.cpp` is a simple benchmark test using sinusoidal waves, and `jeans.cpp` is a linear wave with self-gravity. Corresponding input files are provided in `inputs/hydro`. Also, these can be run from the regression test script.
+To enable the Multigrid self-gravity sovler, simply configure the code with the `--grav mg` option. In the `pgen` directory, two sample codes are provided: `poisson.cpp` is a simple benchmark test using sinusoidal waves, and `jeans.cpp` is a linear wave with self-gravity. These can be run from the regression test script. In addition, `collapse.cpp` is a more practical example of protostellar collapse. Corresponding input files are provided in `inputs/hydro` or `inputs/mhd`.
 
 To configure and compile the code with `poisson.cpp`, use the following command:
 ```
