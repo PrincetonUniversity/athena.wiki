@@ -3,7 +3,7 @@ Currently, the chemistry module is on the developing branch "chemistry_scalar". 
 **Right now, if you wish to use it, please first contact the author Munan Gong, munan@mpe.mpg.de.**
 
 # Formulation
-![](https://i.imgur.com/kPeKpnW.png)
+![](https://i.imgur.com/JnpD8qM.png)
 Chemistry uses the basic functionality of the passive scalar module. The reaction rates act as a source term for the passive scalars. It can also interact with other parts of the code, e.g. heating and cooling rates in the energy equation, the mean molecular weight, opacity in radiation transfer, etc. 
 
 # code implementation
