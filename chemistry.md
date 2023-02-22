@@ -6,9 +6,11 @@ Currently, the chemistry module is on the developing branch "chemistry_scalar". 
 ![](https://i.imgur.com/JnpD8qM.png)
 Chemistry uses the basic functionality of the passive scalar module. The reaction rates act as a source term for the passive scalars. It can also interact with other parts of the code, e.g. heating and cooling rates in the energy equation, the mean molecular weight, opacity in radiation transfer, etc. 
 
-# code implementation
+# Solving chemistry
 Because the chemical reaction rates for different species often differ by orders of magnitude, implicit solvers are better suited to solve the rate equations. We use the operator split method: at the last stage of the passive scalar flux integration task, before the conserved to primitive conversion, we advance the chemical abundances and the internal energy for the hydrodynamic time step dt, by solving a set of coupled ODEs of chemical rate equations and heating/cooling implicitly:
-![](https://i.imgur.com/iPJYUIN.png)
+
+$\frac{\mathrm{d} x_s}{\mathrm{d} t} = \mathcal{C}_s$
+$\frac{\mathrm{d} e}{\mathrm{d} t} = n(\Gamma - \Lambda)$
 
 In the code, the reaction rate $\mathcal{C}_s$ is referred to as the RHS (right-hand-side) and the de/dt (heating and cooling) is refered to as Edot. Because the chemical reaction rate \mathcal{C}_s usually depends on the temperature T, the user often need to have some expression of T as a function of the internal energy e in their RHS. Currently, chemistry works with a simple isothermal or adiabatic equation of state with a fixed adiabatic index of 5/3. General EOS dependence on chemistry has not been included yet.
 
