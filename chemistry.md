@@ -39,14 +39,14 @@ There is a set of regression tests available for chemistry. Exploring the regres
 Most tests (except for `chem_H2` and `read_vtk`) require installing the [CVODE library](#CVODE). Below I describe the existing tests briefly. 
 
 ### Chemistry Only
-The simplest test `chem_H2` uses a 2-species [HI-H2 reaction network](###H2) without hydrodynamics. It compares the numerical results of chemical evolution with the existing analytic solution. The simple [forward Euler](##Forward-Euler) ODE solver is used.
+The simplest test `chem_H2` uses a 2-species [HI-H2 reaction network](#H2) without hydrodynamics. It compares the numerical results of chemical evolution with the existing analytic solution. The simple [forward Euler](#Forward-Euler) ODE solver is used.
 
 ### Chemistry + Hydro
 
-The test `chem_H2_gaussian` combines chemistry with hydrodynamics. An initial Gaussian profile of HI is advected and converted to H2 through [the HI-H2 reaction network](###H2). The test is run at different numerical resolutions, checking the numerical error and convergence.
+The test `chem_H2_gaussian` combines chemistry with hydrodynamics. An initial Gaussian profile of HI is advected and converted to H2 through [the HI-H2 reaction network](#H2). The test is run at different numerical resolutions, checking the numerical error and convergence.
 
 ### Chemitry + Radiation
-Several tests run chemistry with radiation. They all use the [GOW17](###GOW17) network appropriate for the ISM chemistry and heating/cooling. These tests do not have an analytic solution and use a numerical result as a reference solution. The `chem_gow17` and `chem_kida_gow17` tests use a [constant radiation field](##Constant-Radiation). The later uses the general [KIDA](###KIDA) network format to implement the [GOW17](###GOW17) chemistry. The `chem_six_ray` and `chem_pdr_static` uses the [six-ray](##Six-ray) radiation in 3D and 1D setup, respectively. The `read_vtk` actually does not include chemistry, and only is used as a demonstration for reading vtk files, which is useful for chemistry post-processing of numerical simulation outputs (see also the `chem_six_ray` test).
+Several tests run chemistry with radiation. They all use the [GOW17](#GOW17) network appropriate for the ISM chemistry and heating/cooling. These tests do not have an analytic solution and use a numerical result as a reference solution. The `chem_gow17` and `chem_kida_gow17` tests use a [constant radiation field](#Constant-Radiation). The later uses the general [KIDA](#KIDA) network format to implement the [GOW17](#GOW17) chemistry. The `chem_six_ray` and `chem_pdr_static` uses the [six-ray](#Six-ray) radiation in 3D and 1D setup, respectively. The `read_vtk` actually does not include chemistry, and only is used as a demonstration for reading vtk files, which is useful for chemistry post-processing of numerical simulation outputs (see also the `chem_six_ray` test).
 
 # Chemistry
 
