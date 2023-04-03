@@ -19,9 +19,15 @@ Note that the passive scalar advection (and diffusion) is solved separately prio
 
 # Running the Code
 
-## Prerequisite: CVODE library
-The chemistry module uses the CVODE library, which the user must install on their system:
-https://computing.llnl.gov/projects/sundials/cvode
+## configuruation
+`./configure.py --prob=[problem] --chemistry=[network] --ode_solver=[ode_solver]`
+
+[network] is the name of the chemical network in `src/chemistry/network/` directory.
+
+[ode_solver] is the choice of the ODE solver, see Section (*ODE Solvers*)[#ODE-Solvers].
+
+## input file
+Sample input files can be found in the `input/chemistry/` directory. 
 
 ## regression tests
 Currently, there are two chemistry regression tests: One of them tests the equilibrium solution of the chemical network in [Gong, Ostriker and Wolfire (2017)](https://ui.adsabs.harvard.edu/abs/2017ApJ...843...38G/abstract). The other compares the analytic solution to the numerical one in a simple H2 formation network (figure below).
@@ -38,16 +44,12 @@ In order to run the regression test successfully, one needs to configure the $CV
 ![](https://i.imgur.com/ljkJGpG.png)
 Another interesting regression test is the convergence test (Figure above, regression test chem_H2_gaussian). On the left panel, the relative tolerance for the chemistry ODE solver (reltol) is set to be very small (1e-15). Thus, the passive scalar advection calculations dominate the error. On the right panel, reltol is set to a larger value (1e-5), and the ODE solver error dominates at large N (high resolution). Interestingly, the L1 error increases slightly with resolution in this case. This is perhaps due to the fact that passive scalar does not guarantee the elemental abundance conservation (yellow line). Future implementation of elemental abundance conservation will be tested to see whether this issue can be improved.
 
-## configuruation
-`./configure.py --prob=[problem] --chemistry=[network] --cvode_path=[cvode_path]`
+# ODE Solvers
 
-[network] is the name of the network in `athena/src/chemistry/network/` directory.
+## CVODE library
+The chemistry module uses the CVODE library, which the user must install on their system:
+https://computing.llnl.gov/projects/sundials/cvode
 
-## input file
-Sample input files can be found in the `athena/input/chemistry/` directory.
-
-## output
-The output names are related to the species names set in the chemistry network. For example, for a species with the name 'H2', in the vtk and hdf5 output, the conservative scalar will be 'sH2', and the primitive scalar (relative abundance Ci) will be 'rH2'. In the history output, the total mass will be 'H2'. 
 
 # write your own chemistry network
 See example of `H2.hpp` and `H2.cpp` in the directory `athena/src/chemistry/network/`. You must also add the configure option and number of species in the `configure.py` file.
