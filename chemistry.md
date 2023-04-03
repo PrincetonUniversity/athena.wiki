@@ -36,7 +36,7 @@ There is a set of regression tests available for chemistry. Exploring the regres
 
 `python run_test.py chemistry/[test_name]` for one specific test.
 
-Most tests (except for `chem_H2` and `read_vtk`) require installing the [CVODE library](##CVODE). Below I describe the existing tests briefly. 
+Most tests (except for `chem_H2` and `read_vtk`) require installing the [CVODE library](#CVODE). Below I describe the existing tests briefly. 
 
 ### Chemistry Only
 The simplest test `chem_H2` uses a 2-species [HI-H2 reaction network](###H2) without hydrodynamics. It compares the numerical results of chemical evolution with the existing analytic solution. The simple [forward Euler](##Forward-Euler) ODE solver is used.
