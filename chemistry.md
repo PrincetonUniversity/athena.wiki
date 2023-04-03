@@ -24,48 +24,40 @@ Note that the passive scalar advection (and diffusion) is solved separately prio
 
 [network] is the name of the chemical network in `src/chemistry/network/` directory.
 
-[ode_solver] is the choice of the ODE solver, see Section [ODE Solvers](#ODE-Solvers).
+[ode_solver] is the choice of the [ODE solver](#ODE-Solvers).
 
 ## Input File
 Sample input files are in the `input/chemistry/` directory. 
 
 ## Regression Tests
-python run_test.py chemistry
+There is a set of regression tests available for chemistry. Exploring the regression tests is also a good way to get familiar with the chemistry module. You can run the regression tests in the `tst/regression` directory:
 
-Some needs CVODE library installed.
+`python run_test.py chemistry` for all chemistry regression tests, or
+
+`python run_test.py chemistry/[test_name]` for one specific test.
+
+Most tests (except for `chem_H2` and `read_vtk`) require installing the [CVODE library](##CVODE). Below I describe the existing tests briefly. 
 
 ### Chemistry Only
-chemistry, heating and cooling
-
-chem_H2
+The simplest test `chem_H2` uses a 2-species [HI-H2 reaction network](###H2) without hydrodynamics. It compares the numerical results of chemical evolution with the existing analytic solution. The simple [forward Euler](##Forward-Euler) ODE solver is used.
 
 ### Chemistry + Hydro
 
-chem_H2_gaussian
+The test `chem_H2_gaussian` combines chemistry with hydrodynamics. An initial Gaussian profile of HI is advected and converted to H2 through [the HI-H2 reaction network](###H2). The test is run at different numerical resolutions, checking the numerical error and convergence.
 
 ### Chemitry + Radiation
-
-const: chem_gow17, chem_kida_gow17
-
-six-ray: chem_six_ray (read_vtk) chem_pdr_static
-
-Currently, there are two chemistry regression tests: One of them tests the equilibrium solution of the chemical network in [Gong, Ostriker and Wolfire (2017)](https://ui.adsabs.harvard.edu/abs/2017ApJ...843...38G/abstract). The other compares the analytic solution to the numerical one in a simple H2 formation network (figure below).
-![](https://i.imgur.com/9liKyNo.png)
-
-The regression test can be run from:
-
-`~/athena/tst/regression$python run_test.py chemistry`
-
-In order to run the regression test successfully, one needs to configure the $CVODE_PATH environment variable. This can be done by adding the environmental variable in the `~/.bashrc` file
-
-`export CVODE_PATH=/usr/local/sundials (or another path where CVODE is installed)`
-
-![](https://i.imgur.com/ljkJGpG.png)
-Another interesting regression test is the convergence test (Figure above, regression test chem_H2_gaussian). On the left panel, the relative tolerance for the chemistry ODE solver (reltol) is set to be very small (1e-15). Thus, the passive scalar advection calculations dominate the error. On the right panel, reltol is set to a larger value (1e-5), and the ODE solver error dominates at large N (high resolution). Interestingly, the L1 error increases slightly with resolution in this case. This is perhaps due to the fact that passive scalar does not guarantee the elemental abundance conservation (yellow line). Future implementation of elemental abundance conservation will be tested to see whether this issue can be improved.
+Several tests run chemistry with radiation. They all use the [GOW17](###GOW17) network appropriate for the ISM chemistry and heating/cooling. These tests do not have an analytic solution and use a numerical result as a reference solution. The `chem_gow17` and `chem_kida_gow17` tests use a [constant radiation field](##Constant-Radiation). The later uses the general [KIDA](###KIDA) network format to implement the [GOW17](###GOW17) chemistry. The `chem_six_ray` and `chem_pdr_static` uses the [six-ray](##Six-ray) radiation in 3D and 1D setup, respectively. The `read_vtk` actually does not include chemistry, and only is used as a demonstration for reading vtk files, which is useful for chemistry post-processing of numerical simulation outputs (see also the `chem_six_ray` test).
 
 # Chemistry
 
 ## Existing chemical networks
+
+### H2
+
+### GOW17
+[Gong, Ostriker and Wolfire (2017)](https://ui.adsabs.harvard.edu/abs/2017ApJ...843...38G/abstract)
+
+### KIDA
 
 ## write your own chemistry network
 See example of `H2.hpp` and `H2.cpp` in the directory `athena/src/chemistry/network/`. You must also add the configure option and number of species in the `configure.py` file.
@@ -76,10 +68,20 @@ Currently, the chemical timestep is the same as the hydro timestep: the ODE solv
 # Radiation
 Configure option `--radiation=[radiation]`
 
+## Constant Radiation
+
+## Six-ray
+
 # ODE Solvers
 Configure option `--cvode_path=[cvode_path]`
 
-## CVODE library
+## Forward Euler
+
+## CVODE
 The chemistry module uses the CVODE library, which the user must install on their system:
 https://computing.llnl.gov/projects/sundials/cvode
+
+Version
+
+Environment $CVODE_PATH for regression tests
 
