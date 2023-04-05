@@ -52,18 +52,21 @@ Several tests run chemistry with radiation. They all use the [GOW17](#GOW17) net
 
 ## Existing chemical networks
 
+
 ### H2
+This is a 2-species HI-H2 network. Although this network is very simplified and does not represent the realistic HI-H2 transition in the ISM, it has the advantage of having an analytic solution, and is used in regression tests.
 
 ### GOW17
-[Gong, Ostriker and Wolfire (2017)](https://ui.adsabs.harvard.edu/abs/2017ApJ...843...38G/abstract)
+The GOW17 network is from the work of [Gong, Ostriker and Wolfire (2017)](https://ui.adsabs.harvard.edu/abs/2017ApJ...843...38G/abstract). It is a widely used and well-tested network for carbon and oxygen chemistry in the atomic and molecular ISM. It has the advantage of being relatively simple with only 18 species and about 50 reactions, and is still accurate in capturing the most important chemical and thermal processes compared to more sophisticated networks.
+
+### G14
+This primordial chemistry network is originally implemented in [Grassi et al. (2014)](https://ui.adsabs.harvard.edu/abs/2014MNRAS.439.2386G/abstract), and used in the modified shock tube test. Upcoming.
 
 ### KIDA
+The KIDA network allows flexible chemical networks to be constructed by the user simply by providing some text files in the KIDA format [Wakelam et al. (2012)](https://ui.adsabs.harvard.edu/abs/2012ApJS..199...21W/abstract). We provide an example of the GOW17 network written in the KIDA format. This general KIDA network has the advantage of being flexible and easy to use. The user can simply look up chemical reactions from the [KIDA website](https://kida.astrochem-tools.org) and construct a network without modifying the code. It has the disadvantage of being slower than the hard-coded chemical networks, since the code structure is optimized toward flexibility instead of efficiency.
 
 ## write your own chemistry network
 See example of `H2.hpp` and `H2.cpp` in the directory `athena/src/chemistry/network/`. You must also add the configure option and number of species in the `configure.py` file.
-
-## timestep
-Currently, the chemical timestep is the same as the hydro timestep: the ODE solver advances the chemical abundances and energy for a single hydro timestep. Note that the ODE solver itself uses sub-cycling to make sure the solution converges, but this process is hidden from the user. In some applications, the user may want to limit the hydro timestep so that some chemical abundance or gas temperature does not change too much in a single timestep. Because this very much depends on the application, we leave the implementation to the user, and do not provide a general chemical timescale estimation. The user can [provide timestep criteria in the problem generator](https://github.com/PrincetonUniversity/athena/wiki/Problem-Generators#user-defined-time-step).
 
 # Radiation
 Configure option `--radiation=[radiation]`
@@ -84,4 +87,9 @@ https://computing.llnl.gov/projects/sundials/cvode
 Version
 
 Environment $CVODE_PATH for regression tests
+
+## timestep
+Currently, the chemical timestep is the same as the hydro timestep: the ODE solver advances the chemical abundances and energy for a single hydro timestep. Note that the ODE solver itself uses sub-cycling to make sure the solution converges, but this process is hidden from the user. In some applications, the user may want to limit the hydro timestep so that some chemical abundance or gas temperature does not change too much in a single timestep. Because this very much depends on the application, we leave the implementation to the user, and do not provide a general chemical timescale estimation. The user can [provide timestep criteria in the problem generator](https://github.com/PrincetonUniversity/athena/wiki/Problem-Generators#user-defined-time-step).
+
+
 
