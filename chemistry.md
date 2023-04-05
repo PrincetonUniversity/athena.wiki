@@ -65,8 +65,8 @@ This primordial chemistry network is originally implemented in [Grassi et al. (2
 ### KIDA
 The KIDA network allows flexible chemical networks to be constructed by the user simply by providing some text files in the KIDA format [Wakelam et al. (2012)](https://ui.adsabs.harvard.edu/abs/2012ApJS..199...21W/abstract). We provide an example of the GOW17 network written in the KIDA format. This general KIDA network has the advantage of being flexible and easy to use. The user can simply look up chemical reactions from the [KIDA website](https://kida.astrochem-tools.org) and construct a network without modifying the code. It has the disadvantage of being slower than the hard-coded chemical networks, since the code structure is optimized toward flexibility instead of efficiency.
 
-## write your own chemistry network
-See example of `H2.hpp` and `H2.cpp` in the directory `athena/src/chemistry/network/`. You must also add the configure option and number of species in the `configure.py` file.
+## Write Your Own Chemistry Network
+If you want to write your own chemistry network, you have two choices: using the [KIDA](#KIDA) network interface, or hard-code in your own network. If you choose the later, you need to provide the chemical reaction rates and heating/cooling rates. Examples are provided in the the directory `athena/src/chemistry/network/` (see e.g. `H2.hpp` and `H2.cpp`). You must also add the configure option and number of species in the `configure.py` file.
 
 # Radiation
 Configure option `--radiation=[radiation]`
