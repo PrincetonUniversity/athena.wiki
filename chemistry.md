@@ -15,7 +15,7 @@ $$\frac{\mathrm{d} e}{\mathrm{d} t} = n(\Gamma - \Lambda)$$
 
 In the code, the reaction rate $\mathcal{C}_s$ is referred to as the RHS (right-hand-side) and the de/dt (heating and cooling) is refered to as Edot. Because the chemical reaction rate $\mathcal{C}_s$ usually depends on the temperature T, the user often need to have some expression of T as a function of the internal energy e in their RHS. Currently, chemistry works with a simple isothermal or adiabatic equation of state with a fixed adiabatic index of 5/3. General EOS dependence on chemistry has not been included yet.
 
-Note that the passive scalar advection (and diffusion) is solved separately prior to the chemical rate equations. This operator split method is only first-order accurate. No conservation of elemental abundances (such as by rescaling the flux of different species) has been implemented yet. 
+Note that the passive scalar advection (and diffusion) is solved separately prior to the chemical rate equations. This operator split method is only first-order accurate. The conservation of elemental abundances (such as by rescaling the flux of different species) has not been implemented yet. 
 
 # Running the Code
 
