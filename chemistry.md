@@ -91,10 +91,10 @@ stiff ODE systems often encountered in chemistry. The user must install the CVOD
 `$cmake -MAKE_INSTALL_LIBDIR=lib -ENABLE_MPI=ON -ENABLE_OPENMP=ON -MAKE_C_COMPILER=icc -MPI_C_COMPILER=mpiicpc -MPIEXEC_EXECUTABLE=srun -MAKE_BUILD_TYPE=RelWithDebInfo ../cvode-6.2.0`
 
 ## Forward Euler
+The simple forward Euler solver uses the explicit first-order differentiation formula to solve the ODEs by sub-cycling. Since the ODE systems are often stiff in chemistry, the forward Euler solver is often unsuitable for realistic problems. We implement the forward Euler solver as a demonstration for the user to write their own ODE solver that is not dependent on the CVODE library. It is used in the regression test `chem_H2`.
 
 ## timestep
-Currently, the chemical timestep is the same as the hydro timestep: the ODE solver advances the chemical abundances and energy for a single hydro timestep. Note that the ODE solver itself uses sub-cycling to make sure the solution converges, but this process is hidden from the user. In some applications, the user may want to limit the hydro timestep so that some chemical abundance or gas temperature does not change too much in a single timestep. Because this very much depends on the application, we leave the implementation to the user, and do not provide a general chemical timescale estimation. The user can [provide timestep criteria in the problem generator](https://github.com/PrincetonUniversity/athena/wiki/Problem-Generators#user-defined-time-step).
-
+Currently, the overall chemical timestep is the same as the hydro timestep: the ODE solver advances the chemical abundances and energy for a single hydro timestep. Note that the ODE solver uses subcycling internally, and the subcycling timestep is adjusted to ensure the solution converges, but this process is hidden from the user. In some applications, the user may want to limit the hydro timestep so that some chemical abundance or gas temperature does not change too much in a single timestep. Because this depends on the application, we leave this implementation to the user. The user can [provide timestep criteria in the problem generator](https://github.com/PrincetonUniversity/athena/wiki/Problem-Generators#user-defined-time-step).
 
 # Radiation
 Configure option `--radiation=[radiation]`
