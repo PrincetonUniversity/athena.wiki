@@ -27,7 +27,18 @@ Note that the passive scalar advection (and diffusion) is solved separately prio
 [ode_solver] is the choice of the [ODE solver](#ODE-Solvers).
 
 ## Input File
-Sample input files are in the `input/chemistry/` directory. 
+Sample input files are in the `input/chemistry/` directory. Several input parameters related to the [CVODE solver](#CVODE) in the `<chemistry>` block are with noting:
+
+*`h_init`: the initial timestep for the CVODE solver. Default uses the estimation from CVODE library, which usually works well.
+
+*`use_previous_h`: choose whether to use the last CVODE solver internal subcycling timestep in the previous MHD timestep for the initial guess of CVODE solver in the next MHD timestep. Default is set to `false`, which works better for out-of-equilibrium chemistry.
+
+*`reltol, abstol`: relative and absolute tolerance. More relaxed tolerance runs faster in general, and `reltol` often has a larger impact on the solver speed than `abstol`. Also note that `abstol` should not be too large, since the solver might be unstable and the abundance of trace species may not be correct otherwise. 
+
+*`abstol_E`: You can set the relative and absolute tolerance for each chemical species and internal energy separately. For example, `abstol_E` sets the absolute tolerance for internal energy, which correspond to about 0.01 K in the `chem_six_ray` regression test.
+
+*`maxorder`: Maxiumum order of the backward differentiation formulas used by CVODE. The default value is 2, which gives a reasonable balance between speed and stability.
+
 
 ## Regression Tests
 There is a set of regression tests available for chemistry. Exploring the regression tests is also a good way to get familiar with the chemistry module. You can run the regression tests in the `tst/regression` directory:
@@ -52,7 +63,6 @@ Several tests run chemistry with radiation. They all use the [GOW17](#GOW17) net
 
 ## Existing chemical networks
 
-
 ### H2
 This is a 2-species HI-H2 network. Although this network is very simplified and does not represent the realistic HI-H2 transition in the ISM, it has the advantage of having an analytic solution, and is used in regression tests.
 
@@ -68,28 +78,28 @@ The KIDA network allows flexible chemical networks to be constructed by the user
 ## Write Your Own Chemistry Network
 If you want to write your own chemistry network, you have two choices: using the [KIDA](#KIDA) network interface, or hard-code in your own network. If you choose the later, you need to provide the chemical reaction rates and heating/cooling rates. Examples are provided in the the directory `athena/src/chemistry/network/` (see e.g. `H2.hpp` and `H2.cpp`). You must also add the configure option and number of species in the `configure.py` file.
 
+# ODE Solvers
+The chemical reaction and energy (heating/cooling) source terms are solved as coupled ordinary differential equations (ODEs) in the operator-split manner. Two ODE solvers are implemented here, the CVODE solver and the forward Euler solver.
+
+## CVODE
+
+This solver uses the open-source [CVODE library](https://computing.llnl.gov/projects/sundials/cvode). CVODE uses the backward differentiation formulas and variable-order, variable-step multistep methods to solve ODEs implicitly. It is especially suited for
+stiff ODE systems often encountered in chemistry. The user must install the CVODE library separately, and add the installation path to the configure option  `--cvode_path=[cvode_path]`. Many chemistry [regression tests](#Regression-Tests) requires the CVODE library to be installed and the environment variable `$CVODE_PATH` to be specified. Currently, we support the CVODE **version 6.2.0**. Here is an example of the configure options you can use to install CVODE (see more details in the CVODE library documentation):
+
+`$cmake -MAKE_INSTALL_LIBDIR=lib -ENABLE_MPI=ON -ENABLE_OPENMP=ON -MAKE_C_COMPILER=icc -MPI_C_COMPILER=mpiicpc -MPIEXEC_EXECUTABLE=srun -MAKE_BUILD_TYPE=RelWithDebInfo ../cvode-6.2.0`
+
+## Forward Euler
+
+## timestep
+Currently, the chemical timestep is the same as the hydro timestep: the ODE solver advances the chemical abundances and energy for a single hydro timestep. Note that the ODE solver itself uses sub-cycling to make sure the solution converges, but this process is hidden from the user. In some applications, the user may want to limit the hydro timestep so that some chemical abundance or gas temperature does not change too much in a single timestep. Because this very much depends on the application, we leave the implementation to the user, and do not provide a general chemical timescale estimation. The user can [provide timestep criteria in the problem generator](https://github.com/PrincetonUniversity/athena/wiki/Problem-Generators#user-defined-time-step).
+
+
 # Radiation
 Configure option `--radiation=[radiation]`
 
 ## Constant Radiation
 
 ## Six-ray
-
-# ODE Solvers
-Configure option `--cvode_path=[cvode_path]`
-
-## Forward Euler
-
-## CVODE
-The chemistry module uses the CVODE library, which the user must install on their system:
-https://computing.llnl.gov/projects/sundials/cvode
-
-Version
-
-Environment $CVODE_PATH for regression tests
-
-## timestep
-Currently, the chemical timestep is the same as the hydro timestep: the ODE solver advances the chemical abundances and energy for a single hydro timestep. Note that the ODE solver itself uses sub-cycling to make sure the solution converges, but this process is hidden from the user. In some applications, the user may want to limit the hydro timestep so that some chemical abundance or gas temperature does not change too much in a single timestep. Because this very much depends on the application, we leave the implementation to the user, and do not provide a general chemical timescale estimation. The user can [provide timestep criteria in the problem generator](https://github.com/PrincetonUniversity/athena/wiki/Problem-Generators#user-defined-time-step).
 
 
 
