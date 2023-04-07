@@ -39,6 +39,8 @@ Sample input files are in the `input/chemistry/` directory. Several input parame
 
 *`maxorder`: Maxiumum order of the backward differentiation formulas used by CVODE. The default value is 2, which gives a reasonable balance between speed and stability.
 
+In addition, the chemistry module can be used for post-processing by setting the parameter `active=fixed` in the `<hydro>` block. In this case, the chemistry and radiation is solved iteratively at a timestep of `dt=tlim/nlim`, where `tlim` and `nlim` can be set in the `<time>` input block.
+
 
 ## Regression Tests
 There is a set of regression tests available for chemistry. Exploring the regression tests is also a good way to get familiar with the chemistry module. You can run the regression tests in the `tst/regression` directory:
