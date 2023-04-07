@@ -63,7 +63,10 @@ Several tests run chemistry with radiation. They all use the [GOW17](#GOW17) net
 
 # Chemistry
 
-## Existing chemical networks
+## Passive Scalars
+The chemical species uses the passive scalar structure in the code. By default, the number of species is the number of scalars. If the user wants additional passive scalars to be added (for example, tracer scalars that is not involved in chemical reactions), the number of scalars can be set separately in the `--nscalars=[number of passive scalars]` configure option, and should be larger than the number of chemical species.
+
+## Existing Chemical Networks
 
 ### H2
 This is a 2-species HI-H2 network. Although this network is very simplified and does not represent the realistic HI-H2 transition in the ISM, it has the advantage of having an analytic solution, and is used in regression tests.
