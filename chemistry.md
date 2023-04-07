@@ -100,11 +100,15 @@ The simple forward Euler solver uses the explicit first-order differentiation fo
 Currently, the overall chemical timestep is the same as the hydro timestep: the ODE solver advances the chemical abundances and energy for a single hydro timestep. Note that the ODE solver uses subcycling internally, and the subcycling timestep is adjusted to ensure the solution converges, but this process is hidden from the user. In some applications, the user may want to limit the hydro timestep so that some chemical abundance or gas temperature does not change too much in a single timestep. Because this depends on the application, we leave this implementation to the user. The user can [provide timestep criteria in the problem generator](https://github.com/PrincetonUniversity/athena/wiki/Problem-Generators#user-defined-time-step).
 
 # Radiation
-Configure option `--radiation=[radiation]`
+Chemistry can depend on radiation, such as in the [GOW17](#GOW17) network. The radiation transfer method can be chosen in the configure option `--radiation=[radiation]`. Two methods are currently implemented. The trivial constant radiation and the six-ray radiation transfer.
 
 ## Constant Radiation
+You can set the radiation field to be constant in time. This simplest choice gives a template for the user to write their own radiation transfer method, and is useful for testing.
 
 ## Six-ray
+In the six-ray approximation, the radiation field is calculated by ray tracing and averaged over the six directions along the Cartesian axes. The incident radiation field is assumed to come from the edge of the computational domain along each ray. We allow the incident radiation field to be separately specified in different directions by the user, and thus the six-ray method can also be used in calculating PDR structures.
+
+Currently, the six-ray radiation is only compatible with the [GOW17](#GOW17) chemical network, and not the general [KIDA](#KIDA) network. Since the six-ray assume the incident radiation field comes from the physical boundary, it is currently compatible with outflow, reflective, and user-specified boundary conditions, but not the periodic boundary condition.
 
 
 
