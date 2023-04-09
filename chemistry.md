@@ -64,7 +64,7 @@ Several tests run chemistry with radiation. They all use the [GOW17](#GOW17) net
 # Chemistry
 
 ## Passive Scalars
-The chemical species uses the passive scalar structure in the code. By default, the number of species is the number of scalars. If the user wants additional passive scalars to be added (for example, tracer scalars that is not involved in chemical reactions), the number of scalars can be set separately in the `--nscalars=[number of passive scalars]` configure option, and should be larger than the number of chemical species.
+The chemical species uses the passive scalar structure in the code. By default, the number of species is the number of scalars. If the user wants additional passive scalars to be added (for example, tracer scalars that is not involved in chemical reactions), the number of scalars can be set separately in the `--nscalars=[number of passive scalars]` configure option, and should be larger than the number of chemical species. Currently, the program does not support the option of setting `--nscalars=0` and only use the chemistry solver for heating and cooling.
 
 ## Existing Chemical Networks
 
