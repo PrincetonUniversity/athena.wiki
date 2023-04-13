@@ -118,6 +118,7 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * `a` (depends) : spin of black hole
 * `<problem>` (optional) : problem-specific parameters
   * `GM` (optional) : enables point source gravity; gravitational constant x mass of the point source - this works only in 3D spherical polar coordinates or 2D cylindrical coordinates
-
+  * `radiation` (optional) : parameters for radiation transport. Choices: 
+    * `1` : nmu
 #### Changes from old Athena
 Although the structure of the input file is almost the same, the names of the blocks and parameters are different. The input files used with Athena must be rewritten accordingly.
