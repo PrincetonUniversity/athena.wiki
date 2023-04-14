@@ -33,6 +33,9 @@ The following option flags are available. `--option [...]` means a parameter is 
 * `--include [path]` : use `-Ipath` when compiling object files
 * `--lib_path [path]` : use `-Lpath` when linking binary executable
 * `--lib [library]` : use `-llibrary` when linking binary executable
+* `-radiation` : enable explicit radiation transport
+* `-implicit_radiation`: enable implicit radiation transport
+* `-cr` : enable cosmic ray transport
 
 Note, the `argparse` module allows each long option and parameter to be specified via `--option=parameter` or `--option parameter`.
 
