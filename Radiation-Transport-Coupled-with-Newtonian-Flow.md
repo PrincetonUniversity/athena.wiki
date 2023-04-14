@@ -5,6 +5,8 @@ We describe the radiation field using specific intensity $I_f(t,k,j,i,n)$, which
 angular direction $\hat{n}$ and frequency group $f$. It is defined as frequency integrated specific intensity over each frequency group 
 $I_f\equiv \int_{\nu_f}^{\nu_{f+1}} I_{\nu} d\nu.$ If there one frequency group, the integral will be from $0$ to $\infty$ and it will be the gray approximation. 
 
+The modules solve the following radiation transport equation
+$$\left(\frac{\partial I_f}{\partial t}+c\bf{n}\cdot\bfnabla I_f=c(\eta_f-\chi_c I_f).\right)$$
 
 
 
