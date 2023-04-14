@@ -137,6 +137,7 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * source_flag (optional): flag to add radiation source terms to hydro variables or not
   * cfl_rad (optional): coefficient to reduce the time step to help convergence in the implicit radiation transport scheme
   * reduced_factor (optional): reduced speed of light factor. default is 1
-
+* `<cr>` (optional) : parameters for cosmic ray transport. Choices: 
+  * vmax (optial) : the value of reduced speed of light
 #### Changes from old Athena
 Although the structure of the input file is almost the same, the names of the blocks and parameters are different. The input files used with Athena must be rewritten accordingly.
