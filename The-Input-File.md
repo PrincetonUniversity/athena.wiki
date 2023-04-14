@@ -119,6 +119,17 @@ White space after the parameter name, after the `=`, and before the `#` characte
 * `<problem>` (optional) : problem-specific parameters
   * `GM` (optional) : enables point source gravity; gravitational constant x mass of the point source - this works only in 3D spherical polar coordinates or 2D cylindrical coordinates
 * `<radiation>` (optional) : parameters for radiation transport. Choices: 
-  * `1` : nmu
+  * `1` : nmu (depends) : determine the number of angles for the default angular discretization scheme
+  * `2` : unit (optional): if unit=1, units for density, temperature and length need to be provided
+  * `3` : T_unit (depends): fiducial unit for temperature in cgs, only needed when unit=1
+  * `4` : density_unit (depends): fiducial unit for density in cgs, only needed when unit=1
+  * `5` : length_unit (depends): fiducial unit for length in cgs, only needed when unit=1
+  * `6` : angle_flag (optional): flag to choose different angular discretization scheme
+  * `7` : nzeta (optional): number of angles between 0 and pi/2 along latitudinal direction when angle_flag=1
+  * `8` : npsi (optional): number of angles between 0 and pi along longitudinal direction when angle_flag=1
+  * `9` : nlimit (optional): maximum number of iterations used in the implicit radiation transport scheme
+  * `10`: error_limit (optional): the limit of residual to achieve during the iteration of the implicit radiation transport scheme
+  * `11`: n_frequency (optional): the number of frequency groups to use
+  * `12`: frequency_min (optional): right boundary of the first frequency group in cgs. When the number is negative, it means frequency in unit of h\nu/kT_unit
 #### Changes from old Athena
 Although the structure of the input file is almost the same, the names of the blocks and parameters are different. The input files used with Athena must be rewritten accordingly.
