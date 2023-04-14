@@ -39,4 +39,4 @@ HDF5ReadRealArray("example.hdf5", "/data_group/vals", 2, start_file, count_file,
 
 ### VTK
 
-Reading VTK files from Athena4.2 output is currently given as an example in the `chemistry/read_vtk` regression test.
+Reading VTK files from Athena4.2 output is currently given as an example in the `chemistry/read_vtk` regression test (see the [chemistry documentation](#chemistry)).
