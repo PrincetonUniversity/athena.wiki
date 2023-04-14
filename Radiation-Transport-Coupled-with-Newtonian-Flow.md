@@ -2,7 +2,12 @@
 Two separate radiation transport modules (enabled with `-radiation` or `-implicit_radiation`) are supported, which solve the time dependent evolution equation for specific intensities alone discrete angles. The equations and numerical algorithms are described in Jiang (2021, ApJS, 253, 49), Jiang (2022, 263, 4) as well as an earlier paper Jiang et al. (2014, ApJS, 213, 7).
 
 We describe the radiation field using specific intensity $I_f(t,k,j,i,n)$, which is a function of time $t$ , spatial locations $k,j,i$, 
-angular direction $\hat{\bold{n}}$
+angular direction $\hat{n}$ and frequency group $f$. It is defined as frequency integrated specific intensity over each frequency group 
+$$
+\begin{equation}
+I_f\equiv \int_{\nu_f}^{\nu_{f+1}} I_{\nu} d\nu.
+\end{equation}
+$$
 
 
 ## Features and Limitations
