@@ -1,6 +1,13 @@
 ![Radiation Transport]
 Two separate radiation transport modules are supported, which solve the following set of equations
 
+
+## Features and Limitations
+* Currently only works for Newtonian flow.
+* Can work with shearing box, but no orbital advection
+* Can work with SMR/AMR and all coordinate systems in 1D/2D/3D
+
+
 ### Configuration
 use -radiation to turn on the explicit radiation transport module 
 use -implicit_radiation to turn on the implicit radiation transport module
