@@ -3,11 +3,9 @@ Two separate radiation transport modules (enabled with `-radiation` or `-implici
 
 We describe the radiation field using specific intensity $I_f(t,k,j,i,n)$, which is a function of time $t$ , spatial locations $k,j,i$, 
 angular direction $\hat{n}$ and frequency group $f$. It is defined as frequency integrated specific intensity over each frequency group 
-$$
-\begin{equation}
-I_f\equiv \int_{\nu_f}^{\nu_{f+1}} I_{\nu} d\nu.
-\end{equation}
-$$
+$I_f\equiv \int_{\nu_f}^{\nu_{f+1}} I_{\nu} d\nu.$ If there one frequency group, the integral will be from $0$ to $\infty$ and it will be the gray approximation. 
+
+
 
 
 ## Features and Limitations
