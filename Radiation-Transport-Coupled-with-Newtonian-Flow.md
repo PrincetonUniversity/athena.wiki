@@ -1,5 +1,5 @@
-Governing equations
-Two separate radiation transport modules are supported, which solve the following set of equations
+## Governing equations
+Two separate radiation transport modules (enabled with `-radiation` or `-implicit_radiation`) are supported, which solve the time dependent evolution equation for specific intensities alone discrete angles. The equations and numerical algorithms are described in Jiang (2021, ApJS, 253, 49), Jiang (2022, 263, 4) as well as an earlier paper Jiang et al. (2014, ApJS, 213, 7)
 
 
 ## Features and Limitations
