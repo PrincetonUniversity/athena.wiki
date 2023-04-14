@@ -124,12 +124,19 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * `3` : T_unit (depends): fiducial unit for temperature in cgs, only needed when unit=1
   * `4` : density_unit (depends): fiducial unit for density in cgs, only needed when unit=1
   * `5` : length_unit (depends): fiducial unit for length in cgs, only needed when unit=1
-  * `6` : angle_flag (optional): flag to choose different angular discretization scheme
-  * `7` : nzeta (optional): number of angles between 0 and pi/2 along latitudinal direction when angle_flag=1
-  * `8` : npsi (optional): number of angles between 0 and pi along longitudinal direction when angle_flag=1
-  * `9` : nlimit (optional): maximum number of iterations used in the implicit radiation transport scheme
-  * `10`: error_limit (optional): the limit of residual to achieve during the iteration of the implicit radiation transport scheme
-  * `11`: n_frequency (optional): the number of frequency groups to use
-  * `12`: frequency_min (optional): right boundary of the first frequency group in cgs. When the number is negative, it means frequency in unit of h\nu/kT_unit
+  * `6`: molecular_weight (optional): mean molecular weight, only needed when unit=1
+  * `7` : angle_flag (optional): flag to choose different angular discretization scheme
+  * `8` : nzeta (optional): number of angles between 0 and pi/2 along latitudinal direction when angle_flag=1
+  * `9` : npsi (optional): number of angles between 0 and pi along longitudinal direction when angle_flag=1
+  * `10` : nlimit (optional): maximum number of iterations used in the implicit radiation transport scheme
+  * `11`: error_limit (optional): the limit of residual to achieve during the iteration of the implicit radiation transport scheme
+  * `12`: n_frequency (optional): the number of frequency groups to use
+  * `13`: frequency_min (optional): right boundary of the first frequency group in cgs. When the number is negative, it means frequency is in unit of kT_unit/h
+  * `14`: frequency_max (optional): left boundary of the last frequency group in cgs. When the number is negative, it means frequency is in unit of kT_unit/h
+  * `15`: Compton (optional): flag to turn on Compton scattering
+  * `16`: source_flag (optional): flag to add radiation source terms to hydro variables or not
+  * `17`: cfl_rad (optional): coefficient to reduce the time step to help convergence in the implicit radiation transport scheme
+  * `18`: reduced_factor (optional): reduced speed of light factor. default is 1
+
 #### Changes from old Athena
 Although the structure of the input file is almost the same, the names of the blocks and parameters are different. The input files used with Athena must be rewritten accordingly.
