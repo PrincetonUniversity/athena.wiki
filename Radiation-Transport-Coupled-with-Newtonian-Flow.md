@@ -1,4 +1,4 @@
-![Radiation Transport]
+Governing equations
 Two separate radiation transport modules are supported, which solve the following set of equations
 
 
