@@ -1,7 +1,5 @@
 Some applications require having on-hand arrays of precomputed values, such as equation-of-state tables for non-ideal gases or opacity tables for computing radiation transfer. The `src/inputs/` directory contains functions designed to facilitate reading such data into Athena. For example, these functions can be called during problem set up to load data into user-allocated arrays.
 
-Currently, only HDF5 data files are supported.
-
 ### HDF5
 
 `hdf5_reader.hpp` declares the following function:
@@ -38,3 +36,7 @@ array.NewAthenaArray(2, 15);
 HDF5ReadRealArray("example.hdf5", "/data_group/vals", 2, start_file, count_file,
     2, start_mem, count_mem, array);
 ```
+
+### VTK
+
+Reading VTK files from Athena4.2 output is currently given as an example in the `chemistry/read_vtk` regression test.
