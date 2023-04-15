@@ -76,5 +76,5 @@ Another example to use the implicit radiation transport module
 ```
 Check out the regression tests in `radiation` and `implicit_radiation` for more examples.
 
-### Performance
+### User defined Opacity
 Runs in the shearing box require additional computational cost compared to runs without the shearing box approximation. The cost comes from extra boundary calls and MPI communications of the sher periodic boundaries. We find only <var>~3%</var> slow down, when running 3D MHD problems of <var>64<sup>3</sup></var> grid points with MeshBlock size of <var>32<sup>3</sup></var>, with (`hgb.cpp`) and without (`shock_tube.cpp`) the shearing box boundary conditions. When compiling with the Intel compiler v18.0 and default optimization, and <var>8</var> processes are employed, the zone-cycles/second is <var>1.087 &times; 10<sup>7</sup></var> for the former while <var>1.115 &times; 10<sup>7</sup></var> for the latter.
