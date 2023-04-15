@@ -6,7 +6,7 @@ angular direction $\hat{n}$ and frequency group $f$. It is defined as frequency 
 $I_f\equiv \int_{\nu_f}^{\nu_{f+1}} I_{\nu} d\nu.$ If there one frequency group, the integral will be from $0$ to $\infty$ and it will be the gray approximation. 
 
 The modules solve the following radiation transport equation
-$$\frac{\partial I_f}{\partial t}+c\bold{n}\cdot\bfnabla I_f=c(\eta_f-\chi_c I_f).$$
+$$\frac{\partial I_f}{\partial t}+c\symbf{n}\cdot\nabla I_f=c(\eta_f-\chi_c I_f).$$
 
 
 
