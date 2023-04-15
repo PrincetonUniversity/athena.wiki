@@ -10,7 +10,8 @@ $$\frac{\partial I_f}{\partial t}+c\symbf{n}\cdot\nabla I_f=c(\eta_f-\chi_c I_f)
 Here $I_f$, emissivity $\eta_f$ and opacity $\chi_f$ are all defined in the lab frame. We transform them to the 
 co-moving frame and source terms take the format
 $$\rho(\kappa_s+\kappa_{af})(J_{0,f} - I_{0,f}) + \rho\kappa_{pf} \epsilon_{0,f} - \rho\kappa_{pf,e} J_{0,f}.$$
-Here the co-moving frame opacities $\rho\kappa_s$, $\rho\kappa_{af}$, $\rho\kappa_{pf}$ and $\rho\kappa_{pf,e}$ correspond to $\sigma_s$, $\sigma_a$, $\sigma_p$ and $\sigma_{pe}$ arrays in the code.
+Here the co-moving frame opacities $\rho\kappa_s$, $\rho\kappa_{af}$, $\rho\kappa_{pf}$ and $\rho\kappa_{pf,e}$ correspond to $\sigma_s$, $\sigma_a$, $\sigma_p$ and $\sigma_{pe}$ arrays in the code. In the case of one frequency group, the emissivity $\epsilon_(0,f)$ will be 
+just blackbody emission based on local gas temperature $a_rT^4/4\pi$.  
 
 The source terms are always solved implicitly. When `-radiation` is enabled, we also solve the transport term $c\symbf{n}\cdot\nabla I_f$ 
 explicitly so that the time step is limited by the speed of light. When `-implicit_radiation` is enabled, we solve the whole equation implicitly so that the time step is not limited by the speed of light. This typically requires iterations to converge. 
