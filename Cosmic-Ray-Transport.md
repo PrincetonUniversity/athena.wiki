@@ -17,4 +17,6 @@ The reduced speed of light, which is the maximum speed cosmic rays are allowed t
 
 
 ### User defined Opacity
-All the absorption and scattering opacities can be calculated based on local gas quantities. This is done with a user defined opacity function, which can be enrolled using the function `EnrollOpacityFunction` provided by the radiation class. Opacities in the ghost cells also need to be calculated in this function.
+To set the streaming and diffusion coefficients, users can enroll a function using `EnrollOpacityFunction` provided by the cosmic ray class. 
+`pcr->sigma_diff(0,k,j,i)` is always the diffusion coefficient parallel to the magnetic field direction while `pcr->sigma_diff(1,k,j,i)` and 
+`pcr->sigma_diff(2,k,j,i)` are diffusion coefficients perpendicular to the magnetic field. 
