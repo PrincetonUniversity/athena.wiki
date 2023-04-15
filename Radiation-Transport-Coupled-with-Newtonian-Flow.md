@@ -80,4 +80,4 @@ Check out the regression tests in `radiation` and `implicit_radiation` for more 
 Boundary condition for specific intensities share the same boundary condition flag as hydro variables. For example, periodic, outflow, reflecting can be used. In order to use different boundary conditions for radiation and hydro variables, user defined boundary condition will be used. For radiation, it will be the function `EnrollUserRadBoundaryFunction`. 
 
 ### User defined Opacity
-All the absorption and scattering opacities can be calculated based on local gas quantities. This is done with a user defined opacity function, which can be enrolled using the function `EnrollOpacityFunction` provided by the radiation class.
+All the absorption and scattering opacities can be calculated based on local gas quantities. This is done with a user defined opacity function, which can be enrolled using the function `EnrollOpacityFunction` provided by the radiation class. Opacities in the ghost cells also need to be calculated in this function.
