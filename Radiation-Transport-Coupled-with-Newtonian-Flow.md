@@ -59,29 +59,22 @@ Another example with units specified in the input file
     molecular_weight = 0.62     # mean molecular weight
 ```
 
-The `x3`(vertical) boundaries may vary as the user's need. The other necessary shearing box parameters have to be specified are `qshear`, the shearing rate (<var>1.5</var> for Keplerian rotation), and local orbital frequency `Omega0`, e.g.,
-```
-    <orbital_advection>
-    Omega0     = 1.0             # orbital frequency
-    qshear     = 1.5             # shearing rate
-    shboxcoord = 1               # 1: default x-y shear; 2: 2D x-z case 
-```
-By default, the extra parameter `shboxcoord` is set to <var>1</var>, i.e. shear in the x1-x2 (or horizontal <var>x</var>-<var>y</var>) plane; for 2D simulations in the vertical <var>x</var>-<var>z</var> plane, please set `shboxcoord = 2`, and `ix1_bc`/`ox1_bc` to `shear_periodic` boundaries (see `pgen/hb3.cpp` and `input/mhd/athinput.hb3` for example).
+Another example to use the implicit radiation transport module
 
-##### Example 1:
-The 2D hydro shearing sheet test:
 ```
-    > python configure.py --prob=ssheet --flux=hlle --eos=isothermal
+    <radiation>
+    angle_flag       = 1        # using the angular system that rotates with local coordinate
+    nzeta            = 5        # number of angles from 0 to pi/2 along polar direction
+    npsi             = 6        # number of angles from 0 to pi along toroidal direction
+    unit             = 1        # adopt the units in the input file
+    T_unit           = 5.e4     # T_0=5.e4 K
+    density_unit     = 1.e-10   # \rho_0=1.e-10 g/cm^3
+    length_unit      = 7.078e16 # L_0=7.078e16 cm
+    molecular_weight = 0.62     # mean molecular weight
+    nlimit           = 50       # maximum number of iterations to try
+    error_limit      = 1.e-6    # tolerance level of iteration
 ```
-##### Example 2:
-The 2D MRI test in x-z plane (shear velocity perpendicular to the plane):
-```
-    > python configure.py -b --prob=hb3 --flux=hlld --eos=isothermal
-```
-##### Example 3:
-The 3D MRI/shwave test:
-```
-    > python configure.py -b --prob=hgb --flux=hlld --eos=isothermal 
-```
+Check out the regression tests in `radiation` and `implicit_radiation` for more examples.
+
 ### Performance
 Runs in the shearing box require additional computational cost compared to runs without the shearing box approximation. The cost comes from extra boundary calls and MPI communications of the sher periodic boundaries. We find only <var>~3%</var> slow down, when running 3D MHD problems of <var>64<sup>3</sup></var> grid points with MeshBlock size of <var>32<sup>3</sup></var>, with (`hgb.cpp`) and without (`shock_tube.cpp`) the shearing box boundary conditions. When compiling with the Intel compiler v18.0 and default optimization, and <var>8</var> processes are employed, the zone-cycles/second is <var>1.087 &times; 10<sup>7</sup></var> for the former while <var>1.115 &times; 10<sup>7</sup></var> for the latter.
