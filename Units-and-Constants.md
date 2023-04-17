@@ -24,7 +24,7 @@ The `Units` class is declared in `units/units.hpp`.
 
 ## The unit systems
 
-The `Units` constructor is called at the very beginning of the `MeshBlock` constructor and takes `ParameterInput` as an argument. The unit system is set by choosing one of the default unit systems or providing a custom **MLT** unit system. If the `<units>` block in the input file is not specified, the code will use the default `ism` unit system. The resulting **MLT** units will be set in the runtime and stored in the parameter input. There are two possible use cases:
+The `Units` constructor is called at the very beginning of the `Mesh` constructor and takes `ParameterInput` as an argument. The unit system is set by choosing one of the default unit systems or providing a custom **MLT** unit system. If the `<units>` block in the input file is not specified, the code will use the default `ism` unit system. The resulting **MLT** units will be set in the runtime and stored in the parameter input. There are two possible use cases:
 
 * Choose preset unit systems. Now, we provide `ism` and `galaxy`. If one wants to add additional unit systems, `units/units.cpp` has to be modified. If the unit system is set to one of the preset unit systems, additional input parameters, `mass_cgs`, `length_cgs`, and `time_cgs`, will be simply ignored.
 
@@ -121,6 +121,14 @@ Under the hood, the `Units` constructor calls `Units::SetUnitsConstants()` to se
   grav_const_code = Constants::grav_const_cgs
                      *cm_code*cm_code*cm_code/(gram_code*second_code*second_code);
   ```
+
+## Units class pointer
+
+Now, the default `Units` class constructed in the `Mesh` constructor is passed to `MeshBlock`. For example, in a `MeshBlock` member function, one can use the `Units` class by
+* `punit`
+* `pmy_mesh->punit`
+
+They point to the same `Units` class.
 
 ## Temperature Units
 Since the temperature conversion depends on the mean molecular weight `mu`, at this stage, we set a conversion factor `code_temperature_mu_cgs` for 
