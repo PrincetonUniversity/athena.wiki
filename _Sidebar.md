@@ -44,7 +44,7 @@
 * [[Orbital Advection]]
 * [[Rotating System]]
 * [[Reading Data from External Files]]
-* [[Radiation Transport Coupled with Newtonian Flow]]
+* [[Non-relativistic Radiation Transport]]
 * [[Cosmic Ray Transport]]
 * [[Units and Constants]]
 
