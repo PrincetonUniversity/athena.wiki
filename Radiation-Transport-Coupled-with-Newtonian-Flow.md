@@ -30,7 +30,7 @@ $P_0\equiv k_B \rho_0 T_0/(\mu m_p)$. Gas velocity is in unit of $v_0=\sqrt{k_B 
 
 
 ### Configuration
-* use `-radiation` to turn on the explicit radiation transport module
+* use `-nr_radiation` to turn on the explicit radiation transport module
 * use `-implicit_radiation` to turn on the implicit radiation transport module
 * They cannot be turned on simultaneously
 
