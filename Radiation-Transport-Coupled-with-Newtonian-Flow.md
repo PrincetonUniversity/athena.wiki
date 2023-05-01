@@ -74,7 +74,7 @@ Another example to use the implicit radiation transport module
     nlimit           = 50       # maximum number of iterations to try
     error_limit      = 1.e-6    # tolerance level of iteration
 ```
-Check out the regression tests in `radiation` and `implicit_radiation` for more examples.
+Check out the regression tests in `nr_radiation` and `implicit_radiation` for more examples.
 
 ### Boundary condition
 Boundary condition for specific intensities share the same boundary condition flag as hydro variables. For example, periodic, outflow, reflecting can be used. In order to use different boundary conditions for radiation and hydro variables, user defined boundary condition will be used. For radiation, it will be the function `EnrollUserRadBoundaryFunction`. 
