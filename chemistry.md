@@ -1,6 +1,4 @@
-Currently, the chemistry module is on the developing branch "chemistry_scalar". We are planning to merge the chemistry module into the master branch and publish an accompanying code paper in the near future.
-
-**Right now, if you wish to use it, please first contact the author Munan Gong, munan@mpe.mpg.de.**
+Currently, the chemistry module is on the developing branch "chemistry_scalar". We are planning to merge the chemistry module into the master branch and publish an accompanying code paper in the near future. The accompanying code paper can be found here: [Gong et al. (2023)](https://arxiv.org/abs/2305.04965).
 
 # Formulation
 ![](https://i.imgur.com/JnpD8qM.png)
