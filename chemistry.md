@@ -1,6 +1,7 @@
 Currently, the chemistry module is on the developing branch "chemistry_scalar". We are planning to merge the chemistry module into the master branch and publish an accompanying code paper in the near future. 
 
-**If you use this chemistry module in your publication, please cite the accompanying code paper [Gong et al. (2023)](https://arxiv.org/abs/2305.04965). **The paper also provides some more details beyond this documentation.
+**If you use this chemistry module in your publication, please cite the accompanying code paper [Gong et al. (2023)](https://arxiv.org/abs/2305.04965).**
+The paper also provides some more details beyond this documentation.
 
 # Formulation
 ![](https://i.imgur.com/JnpD8qM.png)
