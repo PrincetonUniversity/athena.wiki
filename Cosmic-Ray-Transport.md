@@ -11,8 +11,8 @@ The cosmic ray module solves the two moment equations for cosmic ray transport i
 All the parameters for the cosmic ray module are set in the `<cr>` block. 
 The reduced speed of light, which is the maximum speed cosmic rays are allowed to travel needs to be set.
 ```
-    <cr>
-    vmax            = 1000      # maximum speed of cosmic rays in the same unit as flow velocity
+<cr>
+vmax            = 1000      # maximum speed of cosmic rays in the same unit as flow velocity
 ```
 
 
