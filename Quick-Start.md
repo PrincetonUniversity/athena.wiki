@@ -19,7 +19,7 @@ A comprehensive way of testing that the code works is to run the regression test
     > cd tst/regression
     > python run_tests.py hydro/sod_shock mhd/mhd_carbuncle
 ```
-This should take only a few minutes on a modern laptop, e.g. At the end of the execution, a summary of the test pass/fail results will be printed. Note, when the Python script is executed without arguments, by default it will run **all** regression tests, which possibly take several hours and includes tests with specific library dependencies that might be missing from your system (MPI, parallel HDF5, FFTW, ...).
+This should take only a few minutes on a modern laptop. At the end of the execution, a summary of the test pass/fail results will be printed. Note, when the Python script is executed without arguments, by default it will run **all** regression tests, which possibly take several hours and includes tests with specific library dependencies that might be missing from your system (MPI, parallel HDF5, FFTW, ...).
 
 ### Configuring and compiling
 
