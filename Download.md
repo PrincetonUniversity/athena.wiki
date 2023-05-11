@@ -8,11 +8,11 @@ Please note that we do not have the resources to provide consulting help for ins
 
 ### Download the Latest Distribution
 The latest version will be distributed on [[the GitHub repository|https://github.com/PrincetonUniversity/athena/]]. You can download the code from the repository using any Git client. To download the code using the standard git clone, type:
-
-    > git clone https://github.com/PrincetonUniversity/athena
-
+```
+> git clone https://github.com/PrincetonUniversity/athena
+```
 To retrieve the latest update, move into the code directory and type:
-
-    > git pull
-
+```
+> git pull
+```
 For more information, please consult the documentation of the Git client you use.
