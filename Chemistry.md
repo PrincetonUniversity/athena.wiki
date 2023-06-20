@@ -20,12 +20,14 @@ Note that the passive scalar advection (and diffusion) is solved separately prio
 
 # Running the Code
 
-## Configuruation
-`./configure.py --prob=[problem] --chemistry=[network] --ode_solver=[ode_solver]`
+## Configuration
+```
+./configure.py --prob=[problem] --chemistry=[network] --ode_solver=[ode_solver]
+```
 
-[network] is the name of the chemical network in `src/chemistry/network/` directory.
+- `[network]` is the name of the chemical network in `src/chemistry/network/` directory.
 
-[ode_solver] is the choice of the [ODE solver](#ODE-Solvers).
+- `[ode_solver]` is the choice of the [ODE solver](#ODE-Solvers).
 
 ## Input File
 Sample input files are in the `input/chemistry/` directory. Several input parameters related to the [CVODE solver](#CVODE) in the `<chemistry>` block are with noting:
@@ -97,7 +99,7 @@ This solver uses the open-source [CVODE library](https://computing.llnl.gov/proj
 stiff ODE systems often encountered in chemistry. The user must install the CVODE library separately, and add the installation path to the configure option  `--cvode_path=[cvode_path]`. Many chemistry [regression tests](#Regression-Tests) requires the CVODE library to be installed and the environment variable `$CVODE_PATH` to be specified. Currently, we support the CVODE **version 6.2.0**. Here is an example of the configure options you can use to install CVODE (see more details in the CVODE library documentation):
 
 ```
-$cmake -MAKE_INSTALL_LIBDIR=lib -ENABLE_MPI=ON -ENABLE_OPENMP=ON -MAKE_C_COMPILER=icc -MPI_C_COMPILER=mpiicpc -MPIEXEC_EXECUTABLE=srun -MAKE_BUILD_TYPE=RelWithDebInfo ../cvode-6.2.0
+cmake -MAKE_INSTALL_LIBDIR=lib -ENABLE_MPI=ON -ENABLE_OPENMP=ON -MAKE_C_COMPILER=icc -MPI_C_COMPILER=mpiicpc -MPIEXEC_EXECUTABLE=srun -MAKE_BUILD_TYPE=RelWithDebInfo ../cvode-6.2.0
 ```
 
 ## Forward Euler
