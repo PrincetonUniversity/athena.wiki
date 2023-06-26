@@ -12,7 +12,7 @@ $$\frac{\mathrm{d} x_s}{\mathrm{d} t} = \mathcal{C}_s$$
 
 $$\frac{\mathrm{d} e}{\mathrm{d} t} = n(\Gamma - \Lambda)$$
 
-In the code, the reaction rate $\mathcal{C}_s$ is referred to as the RHS (right-hand-side) and the de/dt (heating and cooling) is refered to as Edot. Because the chemical reaction rate $\mathcal{C}_s$ usually depends on the temperature T, the user often need to have some expression of T as a function of the internal energy e in their RHS. Currently, chemistry works with a simple isothermal or adiabatic equation of state with a fixed adiabatic index of 5/3. General EOS dependence on chemistry has not been included yet.
+In the code, the reaction rate $\mathcal{C}_s$ is referred to as the `RHS()` (right-hand-side) function and the $\frac{de}{dt}$ (heating and cooling) is referred to as `Edot`. Because the chemical reaction rate $\mathcal{C}_s$ usually depends on the temperature `T`, the user often need to have some expression of `T` as a function of the internal energy `e` in their RHS. Currently, chemistry works with a simple isothermal or adiabatic equation of state with a fixed adiabatic index of 5/3. General EOS dependence on chemistry has not been included yet.
 
 Note that the passive scalar advection (and diffusion) is solved separately prior to the chemical rate equations. This operator split method is only first-order accurate. The conservation of elemental abundances (such as by rescaling the flux of different species) has not been implemented yet. 
 
@@ -54,7 +54,7 @@ python run_test.py chemistry/[test_name]
 ``` 
 for one specific test.
 
-Most tests (except for `chem_H2` and `read_vtk`) require installing the [CVODE library](#CVODE). Below I describe the existing tests briefly. 
+Most tests (except for `chem_H2` and `read_vtk`) require installing the [CVODE library](#CVODE). Below, the existing tests are described briefly. 
 
 ### Chemistry Only
 The simplest test `chem_H2` uses a 2-species [HI-H2 reaction network](#H2) without hydrodynamics. It compares the numerical results of chemical evolution with the existing analytic solution. The simple [forward Euler](#Forward-Euler) ODE solver is used.
@@ -94,16 +94,17 @@ The chemical reaction and energy (heating/cooling) source terms are solved as co
 ## CVODE
 
 This solver uses the open-source [CVODE library](https://computing.llnl.gov/projects/sundials/cvode). CVODE uses the backward differentiation formulas and variable-order, variable-step multistep methods to solve ODEs implicitly. It is especially suited for
-stiff ODE systems often encountered in chemistry. The user must install the CVODE library separately, and add the installation path to the configure option  `--cvode_path=[cvode_path]`. Many chemistry [regression tests](#Regression-Tests) requires the CVODE library to be installed and the environment variable `$CVODE_PATH` to be specified. Currently, we support the CVODE **version 6.2.0**. Here is an example of the configure options you can use to install CVODE (see more details in the CVODE library documentation):
+stiff ODE systems often encountered in chemistry. The user must install the CVODE library separately, and add the installation path to the configure option  `--cvode_path=[cvode_path]`. Many chemistry [regression tests](#Regression-Tests) requires the CVODE library to be installed and the environment variable `$CVODE_PATH` to be specified. Currently, we support the CVODE **version 6.2.0**. Here is an example of the configure options you can use to install CVODE, on a Slurm-based cluster using the classic Intel C++ compiler with MPI and OpenMP:
 
 ```
 cmake -MAKE_INSTALL_LIBDIR=lib -ENABLE_MPI=ON -ENABLE_OPENMP=ON -MAKE_C_COMPILER=icc -MPI_C_COMPILER=mpiicpc -MPIEXEC_EXECUTABLE=srun -MAKE_BUILD_TYPE=RelWithDebInfo ../cvode-6.2.0
 ```
+For more details, consult the CVODE library documentation. 
 
 ## Forward Euler
 The simple forward Euler solver uses the explicit first-order differentiation formula to solve the ODEs by sub-cycling. Since the ODE systems are often stiff in chemistry, the forward Euler solver is often unsuitable for realistic problems. We implement the forward Euler solver as a demonstration for the user to write their own ODE solver that is not dependent on the CVODE library. It is used in the regression test `chem_H2`.
 
-## timestep
+## Timestep details
 Currently, the overall chemical timestep is the same as the hydro timestep: the ODE solver advances the chemical abundances and energy for a single hydro timestep. Note that the ODE solver uses subcycling internally, and the subcycling timestep is adjusted to ensure the solution converges, but this process is hidden from the user. In some applications, the user may want to limit the hydro timestep so that some chemical abundance or gas temperature does not change too much in a single timestep. Because this depends on the application, we leave this implementation to the user. The user can [provide timestep criteria in the problem generator](https://github.com/PrincetonUniversity/athena/wiki/Problem-Generators#user-defined-time-step).
 
 # Radiation
