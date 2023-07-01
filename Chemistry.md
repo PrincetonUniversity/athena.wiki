@@ -93,11 +93,19 @@ The chemical reaction and energy (heating/cooling) source terms are solved as co
 
 ## CVODE
 
-This solver uses the open-source [CVODE library](https://computing.llnl.gov/projects/sundials/cvode). CVODE uses the backward differentiation formulas and variable-order, variable-step multistep methods to solve ODEs implicitly. It is especially suited for
-stiff ODE systems often encountered in chemistry. The user must install the CVODE library separately, and add the installation path to the configure option  `--cvode_path=[cvode_path]`. Many chemistry [regression tests](#Regression-Tests) requires the CVODE library to be installed and the environment variable `$CVODE_PATH` to be specified. Currently, we support the CVODE **version 6.2.0**. Here is an example of the configure options you can use to install CVODE, on a Slurm-based cluster using the classic Intel C++ compiler with MPI and OpenMP:
+This solver uses the open-source [CVODE library](https://computing.llnl.gov/projects/sundials/cvode), which is part of the SUNDIALS suite. CVODE uses the backward differentiation formulas and variable-order, variable-step multistep methods to solve ODEs implicitly. It is especially suited for stiff ODE systems often encountered in chemistry. The user must install the CVODE library separately, and add the installation path to the configure option  `--cvode_path=[cvode_path]`. Many chemistry [regression tests](#Regression-Tests) requires the CVODE library to be installed and the environment variable `$CVODE_PATH` to be specified. Currently, we support the CVODE **version 6.2.0**. Here is an example of the configure options you can use to install CVODE, on a Slurm-based cluster using the classic Intel C++ compiler with MPI and OpenMP:
 
 ```
-cmake -MAKE_INSTALL_LIBDIR=lib -ENABLE_MPI=ON -ENABLE_OPENMP=ON -MAKE_C_COMPILER=icc -MPI_C_COMPILER=mpiicpc -MPIEXEC_EXECUTABLE=srun -MAKE_BUILD_TYPE=RelWithDebInfo ../cvode-6.2.0
+wget https://github.com/LLNL/sundials/releases/download/v6.2.0/cvode-6.2.0.tar.gz
+tar -xvf cvode-6.2.0.tar.gz
+mkdir cvode_build
+mkdir cvode_install
+export CVODE_PATH=$PWD/cvode_install
+cd cvode_build
+cmake -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_INSTALL_PREFIX=${CVODE_PATH} -D ENABLE_MPI=ON -D ENABLE_OPENMP=ON -D CMAKE_C_COMPILER=icc -D MPI_C_COMPILER=mpiicpc -D MPIEXEC_EXECUTABLE=srun -D CMAKE_BUILD_TYPE=RelWithDebInfo ../cvode-6.2.0
+make -j16
+make install
+cd ..
 ```
 For more details, consult the CVODE library documentation. 
 
