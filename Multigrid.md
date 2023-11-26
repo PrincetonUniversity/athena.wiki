@@ -61,6 +61,8 @@ Implementing user-defined boundary conditions for Multigrid is a bit tricky, eve
 
 In addition, boundary functions have to be aware of whether FAS is in use or not as boundary conditions are applied on every level. Without FAS, appropriate boundary conditions for the residual equation are needed, which can be zero-fixed. For FAS, the physical boundary conditions for the original equation but for the lower resolution are needed. Currently the code does not handle this automatically except for the built-in boundary conditions. Users must define the consistent boundary conditions for all the multigrid levels. The most straightforward option is using the physical boundary conditions with FAS enabled, although FAS is slightly more expensive than the basic multigrid algorithm.
 
+While you can set different boundary conditions for the multigrid and hydrodynamics, there are some limitations. When you want to use periodic boundary conditions, you have to use periodic for both multigrid and hydrodynamics because currently they share the same neighbor structure.
+
 ## Convergence and Accuracy
 Both in the MGI and FMG modes, the convergence threshold must be specified in terms of the volume-weighted root-mean-square of the defect. In FMG, it anyway performs the first FMG sweep regardless of the specified threshold. When a very small (or zero) threshold is specified, the solver continues iterations until the convergence saturates and significantly slows down. This threshold must be specified according to your problem. Practically it is not necessary to apply iterations until the convergence saturates.
 
