@@ -12,7 +12,7 @@ Problem generators stored in `src/pgen` contain problem-specific functions and v
 * User-defined MeshBlock data field
 * etc...
 
-It is probably necessary to read the Programmer Guide in order to understand the data structures in Athena++ well enough to write a new problem generator. The existing files in the `/src/prob` directory can be used as starting templates. In this section, we briefly explain the structure of problem generators.
+It is probably necessary to read the Programmer Guide in order to understand the data structures in Athena++ well enough to write a new problem generator. The existing files in the `/src/pgen` directory can be used as starting templates. In this section, we briefly explain the structure of problem generators.
 
 The following interfaces (and any other functions needed) can be defined in a problem generator file:
 * `void Mesh::InitUserMeshData(ParameterInput *pin)`
