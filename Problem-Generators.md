@@ -28,7 +28,7 @@ These functions are optional (although in practice a `MeshBlock::ProblemGenerato
 #### `Mesh::InitUserMeshData`
 This function is called at the beginning of a simulation (for both the initial  and any restarted runs) for allocating and initializing global variables shared with all the MeshBlocks, and for enrolling user-defined functions. The following functions can be enrolled here:
 * Boundary conditions (see [[Boundary Conditions]])
-* Mesh generator (mesh spacing) (see [[Coordinate Systems]])
+* Mesh generator (mesh spacing) (see [[Coordinate Systems and Meshes]])
 * Source terms (see below)
 * Time step (see below)
 * Mesh refinement criteria (see [[Adaptive Mesh Refinement]])
