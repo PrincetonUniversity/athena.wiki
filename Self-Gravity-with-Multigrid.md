@@ -23,7 +23,11 @@ mgmode          = FMG       # set the solver mode: FMG or MGI
 threshold       = 0.0       # set the convergence threshold
 niteration      = 10        # set the number of iterations
 fas             = false     # Full Approximation Scheme
+#npresmooth     = 1         # Number of pre-smoothing
+#npostsmooth    = 1         # Number of post-smoothing
+#omega          = 1.15      # Acceleration parameter
 output_defect   = true      # output the defect
+show_defect     = false     # show the defect at every timestep
 fill_ghost      = true      # fill all ghost cells
 ix1_bc          = periodic  # Inner X1 boundary condition
 ox1_bc          = periodic  # Outer X1 boundary condition
@@ -42,11 +46,13 @@ nodipole        = false     # set true to set dipole to zero
 ### Solver parameters
 The `mgmode` parameter specifies the solver mode (see [[Multigrid]]), where FMG is the full multigrid algorithm and MGI is the standard V-cycle iterations. FMG is generally recommended for both robustness and efficiency. `threshold` controls the accuracy of the solution and when the iterations stop. This value must be carefully chosen according to each problem. While `threshold = 0.0` makes the code iterate until it reaches saturation, it is not always necessary. On the other hand, the code stops after the first FMG sweep if a large threshold value is set. This may work for some problems, but high-frequency noises arising from the red-black iteration pattern may become visible, particularly in long-term simulations. So it is recommended to set a reasonable value according to your simulation setup. Alternatively, you can set `niteration` to apply the fixed number of V-cycle iterations. You may need to experimentally determine the appropriate threshold or number of iterations to achieve required accuracy for your simulations. When both `threshold` and `niteration` are specified, only `threshold` is used.
 
+By default, the code uses the V(1,1) cycle (V-cycle with one pre-smoothing and one post-smoothing) and `omega=1.15`. You may change these parameters, but for the self-gravity these parameters are usually satisfactory. `npresmooth` and `npostsmooth` can be 0,1,2.
+
 As explained in [[Multigrid]], the MeshBlock size must be power of 2, i.e. the `<meshblock> nx?` parameters must be 2<sup>n</sup>. There is no other restriction regarding the Mesh structure and parallelization. The code works with mesh refinement without any additional setting.
 
 
 ### Output
-The code outputs the gravitational potential as `phi` when `prim`, `cons` or `phi` is specified in an `<output>` block. In addition, when `output_defect = true` is set, the defect is also dumped in the file as `defect-phi`. 
+The code outputs the gravitational potential as `phi` when `prim`, `cons` or `phi` is specified in an `<output>` block. In addition, when `output_defect = true` is set, the defect is also dumped in the file as `defect-phi`. When `show_defect = true`, the total defect is printed at every timestep.
 
 The current implementation of the Multigrid solver uses one ghost cell on each side of a `MeshBlock`. When ghost cell data are written in output files, only the first ghost cells have physical values and "extra" ghost cells beyond them are filled with default values (i.e. zero). However, it is sometimes needed to fill all the ghost cells for analysis or for additional physics. The extra ghost cells can be filled by setting `fill_ghost = true`. It should be noted, however, the extra ghost cells are not fully consisntent with the first ghost cells when mesh refinement is in use, because the mass-conservation formula is applicable only for the first ghost cells, and simple linear interpolation is used to fill the extra cells. This process takes small additional cost because it requires additional communications between `MeshBlocks` but only on the finest level at the end of iterations.
 
