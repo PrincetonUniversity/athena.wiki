@@ -39,6 +39,7 @@
   * [[Turbulence Driver]]
 * [[Multigrid]]
   * [[Self-Gravity with Multigrid]]
+  * [[Cosmic‐ray diffusion with Multigrid]]
 * [[High-Order Methods]]
 * [[Super-Time-Stepping]]
 * [[Orbital Advection]]
