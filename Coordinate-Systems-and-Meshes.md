@@ -1,8 +1,8 @@
 ### Select a Coordinate System
 Currently the following coordinate systems are available:
-* Cartesian (default; <var>x</var>, <var>y</var>, <var>z</var>)
-* Cylindrical coordinates (<var>r</var>, <var>&#981;</var>, <var>z</var>)
-* Spherical-polar coordinates (<var>r</var>, <var>&theta;</var>, <var>&#981;</var>)
+* Cartesian (default; $x$, $y$, $z$)
+* Cylindrical coordinates ($R$, $\phi$, $z$)
+* Spherical-polar coordinates ($r$, $\theta$, $\phi$)
 * Various general-relativistic coordinates:
   * Minkowski
   * Schwarzschild
@@ -16,12 +16,12 @@ To select a coordinate system, configure the code with the `--coord [coord]` opt
 The names of coordinate systems are corresponding to the file names in `src/coordinates`, and are listed in the help message (use the `-h` option).
 
 #### 2D Polar Coordinates
-Note, if a complete circular mesh in 2D is desired, the appropriate choice for the coordinate system is `--coord=cylindrical`, **not** `spherical_polar`. The `x2` polar angle coordinate is strictly limited to the [0, π] range in both 2D and 3D spherical-polar coordinates. The `x2` azimuthal angle coordinate can take on any value in [0, 2π) for the cylindrical coordinate system in 2D and 3D.
+Note, if a complete circular mesh in 2D is desired, the appropriate choice for the coordinate system is `--coord=cylindrical`, **not** `spherical_polar`. The `x2` polar angle coordinate is strictly limited to the $[0,\ \pi]$ range in both 2D and 3D spherical-polar coordinates. The `x2` azimuthal angle coordinate can take on any value in $[0,\ 2\pi]$ for the cylindrical coordinate system in 2D and 3D.
 
 In Athena++, 2D spherical-like coordinates are used to simulate a very thin "orange slice" of the domain.
 
 ### Mesh Spacing
-By default, the cell size is simply set evenly: `dx = L / Nx`. It is sometimes convenient to use geometric spacing, i.e. the cell size increases (or decreases) by a constant factor <var>r</var>. This is especially useful in spherical-polar coordinates so that it can maintain the cell aspect ratio. To enable this, set `x1rat, x2rat`, or `x3rat` in the `<mesh>` block in the input file.
+By default, the cell size is simply set evenly: $\Delta x = L_x / N_x$. It is sometimes convenient to use geometric spacing, i.e. the cell size multiplies (or divides) by a constant factor $f_\mathrm{rat}$ as one moves to an adjacent cell. This is especially useful in spherical-polar coordinates so that it can maintain the cell aspect ratio. To enable this, set `x1rat, x2rat`, or `x3rat` in the `<mesh>` block in the input file.
 ```
     <mesh>
     ...
@@ -29,7 +29,7 @@ By default, the cell size is simply set evenly: `dx = L / Nx`. It is sometimes c
 ```
 While Athena++ uses formulae consistent with nonuniform mesh spacing, too large a mesh ratio should not be used; a non-fatal warning is raised if the value is not between 0.9 and 1.1 everywhere. The reconstruction algorithm reduces to first-order if the grid spacing changes too much from cell-to-cell, and moreover, the nonuniform truncation error can produce anomalous reflections of waves.
 
-Note, the geometric spacing is equivalent to logarithmic spacing (uniform `dx'` in logspace given by the coordinate transformation <var>x'</var> = <span>log<sub>b</sub></span>(<var>x<sub>1</sub></var>) for some <span><var>b>0 </var>, <var>b</var> &ne; 1</span>) only for a particular choice of (`x1rat`, `x1min`, and `x1max`).
+Note, the geometric spacing is equivalent to logarithmic spacing (uniform $\Delta x'$ in logspace given by the coordinate transformation $x' = \log(x)$) only for a particular choice of `x1rat` given `x1min` and `x1max`: $f_\mathrm{rat} = (x_\mathrm{max} / x_\mathrm{min})^{1/N_x}$.
 
 Note that this ratio should be adjusted when resolution is manually changed. For example, when the number of cells in the direction is doubled, the ratio should be adjusted to square root of the original one to maintain consistency. This adjustment is done automatically whenever mesh refinement is invoked.
 
@@ -44,9 +44,9 @@ And then enroll it in `Mesh::InitUserMeshData`:
 ```
 Finally, the input variable `mesh/x2rat=-1.0` must be set in [[The Input File]] or on the command line in order to run a simulation with a user-defined MeshGenerator function in that direction.
 
-The MeshGenerator function in x1, for example, must be a monotonic, 1:1 mapping from [0:1] to `[rs.x1min:rs.x1max]`, which returns a coordinate location between `rs.x1min:rs.x1max` for given `x = i/Nx` (the logical location of the cell).
+The MeshGenerator function in `x1`, for example, must be a monotonic, 1:1 mapping from $[0,\ 1]$ to `[rs.x1min, rs.x1max]`, which returns a coordinate location between `rs.x1min` and `rs.x1max` given the logical location of the cell. For example, the first active cell will have its left and right $x$-faces logically located at $0$ and $1/N_x$, which in coordinates will be `rs.x1min` and the MeshGenerator's returned value given $1/N_x$.
 
-For example, let us consider a mesh generator which produces high resolution near the midplane in the <var>&theta;</var> (x2) direction in spherical-polar coordinates.
+For example, let us consider a mesh generator which produces high resolution near the midplane in the $\theta$ (`x2`) direction in spherical-polar coordinates.
 ```c++
     Real CompressedX2(Real x, RegionSize rs)
     {
@@ -56,7 +56,27 @@ For example, let us consider a mesh generator which produces high resolution nea
     }
 ```
 
-This function gives mesh spacing proportional to (3<var>&psi;</var><sup>2</sup> + 1) where <var>&psi;</var> is the angle from the midplane, and the mesh spacing near the pole is about 4 times larger than that near the midplane. The code will give a warning if the resulting mesh contains a steep change in the mesh size.
+This function gives mesh spacing proportional to $(3 \psi^2 + 1)$, where $\psi$ is the angle from the midplane, and the mesh spacing near the pole is about 4 times larger than that near the midplane. The code will give a warning if the resulting mesh contains a steep change in the mesh size.
+
+### Creating a new Coordinates class
+
+For almost every problem, one of the existing Newtonian/special-relativistic coordinates (Cartesian, cylindrical, spherical-polar) or general-relativistic coordinates (Minkowski, Schwarzschild, Kerr-Schild) will suffice. One can also easily specify an arbitrary metric in GR as long as a Cartesian topology (e.g., no polar axis singularity) is acceptable (see [[Arbitrary Coordinates]]). However, in rare cases, one might wish to extend the code to another coordinate system.
+
+The following outlines the steps one can take to augment Athena++ with a new coordinates class, named `MyCoord` here for illustration:
+
+- Add the definition of the class, derived from the `Coordinates` class, to `src/coordinates/coordinates.hpp`:
+  - `class MyCoord : public Coordinates {friend class HydroSourceTerms;...};`
+  - This can be as simple as what `Cartesian` does.
+  - Any of the `virtual` functions declared in the `Coordinates` base class should be repeated here, without `virtual`, if and only if they are to be redefined from their `Cartesian` defaults.
+  - Any newly required scratch arrays for storing internal data should be declared in the `protected` section of the `Coordinates` definition.
+- Create a new file named something appropriate: `src/coordinates/my_coord.cpp`:
+  - At a minimum, this must define a constructor that does most of what the `Cartesian` constructor in `src/coordinates/cartesian.cpp` does.
+    - It must initialize the `x1v` (cell-centered position), `dx1f` (face-to-face change in coordinate across cell), and `dx1v` (center-to-center change in coordinate between adjacent cells) arrays given `x1f` (face coordinates). These three arrays are already allocated. The same must be done for `x2` and `x3`.
+    - It must similarly initialize the `h*` and `dh*` coefficients if there is a chance these coordinates will be used with diffusion operators or orbital advection.
+    - It must similarly initialize the `x*s*` arrays to be compatible with MHD-AMR.
+  - This file must also define the functions overridden in the class definition. See some of the non-Cartesian files for nontrivial examples. To be safe, any lengths, areas, or volumes should be exact. There are only some cases (e.g., cell widths in GR, which are only used for calculating safe timesteps) in which approximations will not harm the accuracy of the code.
+  - Any existing or new scratch arrays can be allocated and initialized in the constructor, to be used for any computation. None of these arrays are allocated by default. The general principle the existing code employs is that expensive separable calculations should store precomputed values (e.g. of `log(x1)` or `sin(x2)`) in 1D arrays, and then return sums/products of these values when needed. This avoids repeated expensive calculations (by storing values), and it avoids using too much memory (by storing 3D results). The manner in which scratch arrays are used is a question strictly of performance, not accuracy.
+- The file name without extension (`my_coord`) should be added as an option in 3 places in `configure.py`: the list of all valid choices, and twice in lists of choices that are not compatible with GR. Search the file for `coord` to find these.
 
 <!-- TODO: consider splitting the remainder of this page into separate wiki page-->
 ### Symmetry preservation in Athena++
