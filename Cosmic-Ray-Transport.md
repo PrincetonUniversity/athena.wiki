@@ -2,8 +2,6 @@
 The cosmic ray module solves the two moment equations for cosmic ray transport including both diffusion and streaming as described by Jiang & Oh (2018, ApJ, 854, 5). Anisotropic diffusion with respect to the direction of magnetic field is also allowed. 
 
 
-
-
 ### Configuration
 * use `-cr` to turn on the cosmic ray transport module
 
@@ -16,7 +14,7 @@ vmax            = 1000      # maximum speed of cosmic rays in the same unit as f
 ```
 
 
-### User defined Opacity
+### User-defined Opacity
 To set the streaming and diffusion coefficients, users can enroll a function using `EnrollOpacityFunction` provided by the cosmic ray class. 
 `pcr->sigma_diff(0,k,j,i)` is always the diffusion coefficient parallel to the magnetic field direction while `pcr->sigma_diff(1,k,j,i)` and 
 `pcr->sigma_diff(2,k,j,i)` are diffusion coefficients perpendicular to the magnetic field. 
