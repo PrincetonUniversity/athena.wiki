@@ -105,3 +105,5 @@ void Tracer(MeshBlock *pmb, const Real time, const Real dt, const AthenaArray<Re
   return;
 }
 ```
+
+Note that this function ignores primitive inputs, which at this stage lag behind the conserved quantities. Here we are not interested in explicitly time-evolving a smooth differential equation, which normally involves using the given primitives as these were the ones used to calculate fluxes, but rather in modifying variables based on the newly obtained (via adding flux divergences to conserved variables) state of the system.
