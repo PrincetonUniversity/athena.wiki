@@ -79,7 +79,7 @@ Real beta = pin->GetOrAddReal("problem", "beta", 1000.0);
 For details, again, see the Programmer Guide and sample files in the `src/pgen` directory.
 
 ### User-Defined Physical Source Term
-A user-Defined physical source term such as a cooling/heating function can be implemented in the problem generator file. Note that this feature is designed for time-explicit integration, and does not work well with any time-implicit or sub-cycling method. If you need these integrators, you have to implement the integrator for yourself in the `MeshBlock::UserWorkInLoop` function.
+A user-defined physical source term such as a cooling/heating function can be implemented in the problem generator file. Note that this feature is designed for time-explicit integration, and does not work well with any time-implicit or sub-cycling method. If you need these integrators, you have to implement the integrator for yourself in the `MeshBlock::UserWorkInLoop` function.
 
 First, define a source term function with a certain prototype:
 ```c++
