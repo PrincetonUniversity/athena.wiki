@@ -4,9 +4,9 @@ $$p_{\rm CR} = \frac{1}{3}e_{\rm CR},$$
 $$Q_{\rm CR} = S_{\rm CR}-\Lambda_{\rm coll}n_{\rm H}e_{\rm CR},$$
 $$\mathbb{D} = D_{ab}= D_\perp\delta_{ab}+\left(D_\parallel-D_\perp\right)n_an_b,$$
 $$n_{a} = \frac{B_a}{|\mathbf{B}|}.$$
-This code is not very general yet. Currently it supports only single energy, and constant diffusion and absorption coefficients. Also, **the velocity-related terms are not implemented yet**, assuming they are not important. 
+This code is not very general yet. Currently it supports only single energy, and constant diffusion and absorption coefficients. Also, **the velocity-related terms are not yet implemented**; the algorithm assumes such terms are insignificant.
 
-This module is intended to calculate the ionization rate distribution. The ionization rate is stored in `pcrdiff->zeta` and can be coupled to other physics modules such as non-ideal MHD effects and chemistry. Also, this module is compatible with static and adaptive mesh refinement
+This module is intended to calculate the ionization rate distribution. The ionization rate is stored in `pcrdiff->zeta` and can be coupled to other physics modules such as non-ideal MHD effects and chemistry. Also, this module is compatible with static and adaptive mesh refinement. 
 
 In many cases, the CR distribution quickly approaches a steady state. The code solves the steady-state equation when `<crdiffusion> steady = true` is set in an input file.
 
