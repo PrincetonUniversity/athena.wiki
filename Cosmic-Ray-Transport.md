@@ -18,3 +18,8 @@ vmax            = 1000      # maximum speed of cosmic rays in the same unit as f
 To set the streaming and diffusion coefficients, users can enroll a function using `EnrollOpacityFunction` provided by the cosmic ray class. 
 `pcr->sigma_diff(0,k,j,i)` is always the diffusion coefficient parallel to the magnetic field direction while `pcr->sigma_diff(1,k,j,i)` and 
 `pcr->sigma_diff(2,k,j,i)` are diffusion coefficients perpendicular to the magnetic field. 
+
+
+
+## Cosmic-ray diffusion module
+Athena++ now has another cosmic-ray solver using diffusion approximation and a fully-implicit time integrator with Multigrid. This is more crude approximation of CR transport but is computationally more efficient. Please refer to [[Cosmic‐ray diffusion with Multigrid]].
