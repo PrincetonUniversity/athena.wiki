@@ -65,7 +65,7 @@ Unless the steady-state mode is in use, the initial CR energy density must be se
 ```
 Optionally, the source term distribution $S_{\rm CR}$ can be set in `pcrdiff->source(k,j,i)`. Also, appropriate boundary conditions must be set. Please consult the example problem generator file about the boundary conditions.
 
-## Using results for non-ideal MHD
+## Using results in another module
 One particular use case of the CR diffusion is calculating the ionization rates for non-ideal MHD effects or chemical reactions. In the case of the non-ideal MHD, one can define a function like below and enroll it using `Mesh::EnrollFieldDiffusivity()` in your problem generator.
 ```
 void CalcDiffusivity(FieldDiffusion *pfdif, MeshBlock* pmb, const AthenaArray<Real> &w,
