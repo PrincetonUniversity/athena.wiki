@@ -22,4 +22,4 @@ To set the streaming and diffusion coefficients, users can enroll a function usi
 
 
 ## Cosmic-ray diffusion module
-Athena++ now has another cosmic-ray solver using diffusion approximation and a fully-implicit time integrator with Multigrid. This is more crude approximation of CR transport but is computationally more efficient. Please refer to [[Cosmic‐ray diffusion with Multigrid]].
+Athena++ now has another cosmic-ray solver using diffusion approximation and a fully-implicit time integrator with Multigrid. This is more crude approximation of CR transport but is computationally more efficient when the hydrodynamic timescale is much longer than the CR transport timescale. Please refer to [[Cosmic‐ray diffusion with Multigrid]].
