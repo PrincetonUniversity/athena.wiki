@@ -31,8 +31,8 @@ The parameters for the CR diffusion module must be set in the `<crdiffusion>` bl
 <crdiffusion>
 mgmode          = FMG      # FMG (Full Multigrid) or MGI (Multigrid Iteration)
 fas             = true     # Use FAS method
-npresmooth      = 2        # Number of pre-smoothing
-npostsmooth     = 2        # Number of post-smoothing
+npresmooth      = 2        # Number of pre-smoothing (0,1,2)
+npostsmooth     = 2        # Number of post-smoothing (0,1,2)
 omega           = 1.0      # Acceleration parameter
 niteration      = 30       # Number of iteration
 #threshold      = 0.0      # Convergence threshold
