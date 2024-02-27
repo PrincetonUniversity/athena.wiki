@@ -25,7 +25,7 @@ To enable the Multigrid CR diffusion sovler, simply configure the code with the 
 Optionally you can enable MPI parallelization with `-mpi`.
 
 
-### Input File
+## Input File
 The parameters for the CR diffusion module must be set in the `<crdiffusion>` block.
 ```
 <crdiffusion>
@@ -52,7 +52,7 @@ Lambda          = 100      # Absorption coefficient
 zeta_factor     = 1.0      # Conversion factor for the ionization rate
 ```
 
-### Initialization and boundary conditions
+## Initialization and boundary conditions
 Unless the steady-state mode is in use, the initial CR energy density must be set in the ProblemGenerator function.
 ```
   for(int k=ks; k<=ke; ++k) {
@@ -64,7 +64,32 @@ Unless the steady-state mode is in use, the initial CR energy density must be se
 ```
 Optionally, the source term distribution $S_{\rm CR}$ can be set in `pcrdiff->source(k,j,i)`. Also, appropriate boundary conditions must be set. Please consult the example problem generator file about the boundary conditions.
 
-### Notes
+## Using results for non-ideal MHD
+```
+void CalcDiffusivity(FieldDiffusion *pfdif, MeshBlock* pmb, const AthenaArray<Real> &w,
+     const AthenaArray<Real> &bmag, int is, int ie, int js, int je, int ks, int ke) {
+  int il = pmy_block->is - NGHOST, iu = pmy_block->ie + NGHOST;
+  int jl = pmy_block->js, ju = pmy_block->je;
+  int kl = pmy_block->ks, ku = pmy_block->ke;
+  if (pmy_block->pmy_mesh->f2)
+    jl -= NGHOST, ju += NGHOST;
+  if (pmy_block->pmy_mesh->f3)
+    kl -= NGHOST, ku += NGHOST;
+  for (int k = kl; k <= ku; ++k) {
+    for (int j = jl; j <= ju; ++j) {
+      for (int i = il; i <= iu; ++i)
+        Real zeta = factor * w(IDN, k, j, i) * ecr(k, j, i);
+        // calculate your diffusion rates using zeta
+        // ...
+    }
+  }
+
+  return;
+}
+```
+
+
+## Notes
 The code uses the V(2,2) cycle with the red-black Jacobi smoother by default, because the discretized stencil for the anisotropic diffusion equation is 19-points (center + 6 faces + 12 edges), the red-black Gauss-Seidel solver is not compatible. Also, because of this complex stencil, we simply adopt the trilinear prolongation and volume-weighted restriction methods at level boundaries instead of the flux-conserving discretization used in the Poisson solver for the self-gravity.
 
 The Multigrid solver is quite robust and efficient, but strongly anisotropic problems are difficult. As far as we tested, Dpara:Dperp = 100:1 is feasible, with a convergence factor of ~ 0.7 using `omega = 1.0`. When it is a purely diffusion problem without the source term, using a larger acceleration parameter, e.g. `omega = 1.2`, can accelerate convergence. However, when the source term is not negligible, the acceleration parameter causes numerical instabilities and poor convergence. Therefore, we recommend to use `omega = 1.0` unless there is a clear advantage to use other value.
