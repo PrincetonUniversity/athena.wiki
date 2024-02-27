@@ -50,7 +50,7 @@ Dpara           = 1000     # Diffusion coefficient along B-field
 Dperp           = 10       # Diffusion coefficient across B-field
 Lambda          = 100      # Absorption coefficient
 ```
-Similar to self-gravity, you can change the Multigrid parameters. However, the default values shown above are safe and reasonably good choice. For convergence criterion, you need to specify either niteration or threshold. With the above configuration, typically you can obtain a convergence factor of ~ 0.7, but we strongly recommend users to test it for yourself and set an appropriate convergence criterion. See Note below and also [[Self Gravity with Multigrid]].
+Similar to self-gravity, you can change the Multigrid parameters. However, the default values shown above are safe and reasonably good choice. For convergence criterion, you need to specify either niteration or threshold. With the above configuration, typically you can obtain a convergence factor of ~ 0.7, but we strongly recommend users to test it for yourself and set an appropriate convergence criterion. See Notes below and also [[Self Gravity with Multigrid]].
 
 
 ## Initialization and boundary conditions
@@ -90,3 +90,6 @@ If you want to output zeta, you can store them in [user-defined output variables
 The code uses the V(2,2) cycle with the red-black Jacobi smoother by default, because the discretized stencil for the anisotropic diffusion equation is 19-points (center + 6 faces + 12 edges), the red-black Gauss-Seidel solver is not compatible. Also, because of this complex stencil, we simply adopt the trilinear prolongation and volume-weighted restriction methods at level boundaries instead of the flux-conserving discretization used in the Poisson solver for the self-gravity.
 
 The Multigrid solver is quite robust and efficient, but strongly anisotropic problems are difficult. As far as we tested, Dpara:Dperp = 100:1 is feasible, with a convergence factor of ~ 0.7 using `omega = 1.0`. When it is a purely diffusion problem without the source term, using a larger acceleration parameter, e.g. `omega = 1.2`, can accelerate convergence. However, when the source term is not negligible, the acceleration parameter causes numerical instabilities and poor convergence. Therefore, we recommend to use `omega = 1.0` unless there is a clear advantage to use other value.
+
+## Cosmic-ray transport module
+There is another implementation of [[Cosmic Ray Transport]] in Athena++, which solves up to the first moment with the reduced-speed-of-light technique. As they behave quite differently, we recommend users to learn the difference and consider which module to use depending on the problem of interest.
