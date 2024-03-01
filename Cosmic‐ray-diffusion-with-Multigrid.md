@@ -55,7 +55,7 @@ Similar to self-gravity, you can change the Multigrid parameters. However, the d
 
 ## Initialization and boundary conditions
 Unless the steady-state mode is in use, the initial CR energy density must be set in the ProblemGenerator function.
-```
+```c++
   for(int k=ks; k<=ke; ++k) {
     for(int j=js; j<=je; ++j) {
       for(int i=is; i<=ie; ++i)
@@ -67,7 +67,7 @@ Optionally, the source term distribution $S_{\rm CR}$ can be set in `pcrdiff->so
 
 ## Using results in another module
 One particular use case of the CR diffusion is calculating the ionization rates for non-ideal MHD effects or chemical reactions. In the case of the non-ideal MHD, one can define a function like below and enroll it using `Mesh::EnrollFieldDiffusivity()` in your problem generator. Note that the CR diffusion module is called at the beginning of each time step (not substep), so the CR energy density at the beginning of the time step is stored in `pcrdiff->ecr`.
-```
+```c++
 void CalcDiffusivity(FieldDiffusion *pfdif, MeshBlock* pmb, const AthenaArray<Real> &w,
      const AthenaArray<Real> &bmag, int is, int ie, int js, int je, int ks, int ke) {
   Real factor = 1.0; // constant coefficient
