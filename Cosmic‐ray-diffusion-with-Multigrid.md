@@ -4,13 +4,9 @@ $$p_{\rm CR} = \frac{1}{3}e_{\rm CR},$$
 $$Q_{\rm CR} = S_{\rm CR}-\Lambda_{\rm coll}n_{\rm H}e_{\rm CR},$$
 $$\mathbb{D} = D_{ab}= D_\perp\delta_{ab}+\left(D_\parallel-D_\perp\right)n_an_b,$$
 $$n_{a} = \frac{B_a}{|\mathbf{B}|}.$$
-This code is not very general yet. Currently it supports only single energy, and constant diffusion and absorption coefficients. Also, **the velocity-related terms are not yet implemented**; the algorithm assumes such terms are insignificant.
-
-This module is intended to calculate the ionization rate distribution. The ionization rate is stored in `pcrdiff->zeta` and can be coupled to other physics modules such as non-ideal MHD effects and chemistry. Also, this module is compatible with static and adaptive mesh refinement. 
+This code is not very general yet. Currently it supports only single energy, and constant diffusion and absorption coefficients. Also, **the velocity-related terms are not yet implemented**; the algorithm assumes such terms are insignificant. This module is compatible with static and adaptive mesh refinement. 
 
 In many cases, the CR distribution quickly approaches a steady state. The code solves the steady-state equation when `<crdiffusion> steady = true` is set in an input file.
-
-Compared to the [[Cosmic Ray Transport]] module, this module adopts the diffusion approximation solving the zeroth moment only, which is less accurate. On the other hand, as this is a fully-implicit method, the time step is not constrained by the stability condition and a very long time step (e.g. the time step for the MHD part) can be used. Also, it does not use the reduced speed of light technique, which may be inappropriate in some situations.
 
 This is a demonstration of extending the Multigrid solver to various physical processes.
 
@@ -35,7 +31,7 @@ npresmooth      = 2        # Number of pre-smoothing (0,1,2)
 npostsmooth     = 2        # Number of post-smoothing (0,1,2)
 omega           = 1.0      # Acceleration parameter
 niteration      = 30       # Number of iteration
-#threshold      = 0.0      # Convergence threshold
+threshold       = 0.0      # Convergence threshold
 output_defect   = true     # Output defect
 show_defect     = false    # Show defect at every cycle
 steady          = false    # Steady-state approximation
@@ -50,7 +46,7 @@ Dpara           = 1000     # Diffusion coefficient along B-field
 Dperp           = 10       # Diffusion coefficient across B-field
 Lambda          = 100      # Absorption coefficient
 ```
-Similar to self-gravity, you can change the Multigrid parameters. However, the default values shown above are safe and reasonably good choice. For convergence criterion, you need to specify either niteration or threshold. With the above configuration, typically you can obtain a convergence factor of ~ 0.7, but we strongly recommend users to test it for yourself and set an appropriate convergence criterion. See Notes below and also [[Self Gravity with Multigrid]].
+Similar to self-gravity, you can change the Multigrid parameters. However, the default values shown above are safe and reasonably good choice. For convergence criterion, you need to specify either `niteration` or `threshold` (when both are specified, only `threshold` is used). With the above configuration, typically you can obtain a convergence factor of ~ 0.7, but we strongly recommend users to test it for yourself and set an appropriate convergence criterion. See Notes below and also [[Self Gravity with Multigrid]].
 
 
 ## Initialization and boundary conditions
@@ -92,4 +88,4 @@ The code uses the V(2,2) cycle with the red-black Jacobi smoother by default, be
 The Multigrid solver is quite robust and efficient, but strongly anisotropic problems are difficult. As far as we tested, Dpara:Dperp = 100:1 is feasible, with a convergence factor of ~ 0.7 using `omega = 1.0`. When it is a purely diffusion problem without the source term, using a larger acceleration parameter, e.g. `omega = 1.2`, can accelerate convergence. However, when the source term is not negligible, the acceleration parameter causes numerical instabilities and poor convergence. Therefore, we recommend to use `omega = 1.0` unless there is a clear advantage to use other value.
 
 ## Cosmic-ray transport module
-There is another implementation of [[Cosmic Ray Transport]] in Athena++, which solves up to the first moment with the reduced-speed-of-light technique. As they behave quite differently, we recommend users to learn the difference and consider which module to use depending on the problem of interest.
+Compared to the [[Cosmic Ray Transport]] module which solves up to the first moment with the reduced-speed-of-light technique, this module adopts the diffusion approximation solving the zeroth moment only, which is less accurate. On the other hand, as this is a fully-implicit method, the time step is not constrained by the stability condition and a very long time step (e.g. the time step for the MHD part) can be used. Also, it does not use the reduced speed of light technique, which may be inappropriate in some situations. As they behave quite differently, we recommend users to learn the difference and consider which module to use depending on the problem of interest.
