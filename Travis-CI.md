@@ -1,3 +1,5 @@
+**Note**: the Travis CI integration has been disabled for several years, as of 2024
+
 [Travis CI](https://travis-ci.com/) is a cloud-based, hosted
 ["Software as a Service" (SaaS)](https://en.wikipedia.org/wiki/Software_as_a_service) that provides continuous integration for projects hosted on GitHub. Travis CI offers free builds for open source projects in public repositories; the Athena++ private development repository receives a free, single concurrent build under their Education program. Each job in a build is currently limited to 120 minutes under this allocation.
 <!-- When did they downgrade the Education benefit from "two free concurrent builds"? -->
