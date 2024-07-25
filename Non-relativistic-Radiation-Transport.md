@@ -89,5 +89,5 @@ void StarOpacity(MeshBlock *pmb, AthenaArray<Real> &prim);
 Then, Inside the function `void MeshBlock::InitUserMeshBlockData(ParameterInput *pin)`, enroll the opacity function as 
 ```
 pnrrad->EnrollOpacityFunction(StarOpacity);
-
 ```
+Inside the Opacity function `StarOpacity(MeshBlock *pmb, AthenaArray<Real> &prim)`, the user needs to set the four opacity arrays `pmb->pnrrad->sigma_s(k,j,i,fre)`, `pmb->pnrrad->sigma_a(k,j,i,fre)`,`pmb->pnrrad->sigma_p(k,j,i,fre)`and `pmb->pnrrad->sigma_pe(k,j,i,fre)`.
