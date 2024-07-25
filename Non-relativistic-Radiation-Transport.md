@@ -81,3 +81,13 @@ Boundary condition for specific intensities share the same boundary condition fl
 
 ### User defined Opacity
 All the absorption and scattering opacities can be calculated based on local gas quantities. This is done with a user defined opacity function, which can be enrolled using the function `EnrollOpacityFunction` provided by the radiation class. Opacities in the ghost cells also need to be calculated in this function.
+
+Here is one example. First, define a function
+```
+void StarOpacity(MeshBlock *pmb, AthenaArray<Real> &prim);
+```
+Then, Inside the function 'void MeshBlock::InitUserMeshBlockData(ParameterInput *pin)', enroll the opacity function as 
+```
+pnrrad->EnrollOpacityFunction(StarOpacity);
+
+```
