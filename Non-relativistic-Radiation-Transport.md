@@ -86,7 +86,7 @@ Here is one example. First, define a function
 ```
 void StarOpacity(MeshBlock *pmb, AthenaArray<Real> &prim);
 ```
-Then, Inside the function 'void MeshBlock::InitUserMeshBlockData(ParameterInput *pin)', enroll the opacity function as 
+Then, Inside the function `void MeshBlock::InitUserMeshBlockData(ParameterInput *pin)`, enroll the opacity function as 
 ```
 pnrrad->EnrollOpacityFunction(StarOpacity);
 
