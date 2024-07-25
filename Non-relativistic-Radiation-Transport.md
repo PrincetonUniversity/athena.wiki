@@ -90,4 +90,4 @@ Then, Inside the function `void MeshBlock::InitUserMeshBlockData(ParameterInput 
 ```
 pnrrad->EnrollOpacityFunction(StarOpacity);
 ```
-Inside the Opacity function `StarOpacity(MeshBlock *pmb, AthenaArray<Real> &prim)`, the user needs to set the four opacity arrays `pmb->pnrrad->sigma_s(k,j,i,fre)`, `pmb->pnrrad->sigma_a(k,j,i,fre)`,`pmb->pnrrad->sigma_p(k,j,i,fre)`and `pmb->pnrrad->sigma_pe(k,j,i,fre)`.
+Inside the Opacity function `StarOpacity(MeshBlock *pmb, AthenaArray<Real> &prim)`, the user needs to set the four opacity arrays `pmb->pnrrad->sigma_s(k,j,i,fre)`, `pmb->pnrrad->sigma_a(k,j,i,fre)`,`pmb->pnrrad->sigma_p(k,j,i,fre)`and `pmb->pnrrad->sigma_pe(k,j,i,fre)`,which are functions of spatial location `k`,`j`,`i` and frequency `fre`. 
