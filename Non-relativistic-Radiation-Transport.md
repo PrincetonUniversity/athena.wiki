@@ -40,8 +40,8 @@ Here is an example for the explicit radiation module with two frequency groups a
 ```
     <radiation>
     nmu            = 4      # default angular system with 80 angles per cell in 3D
-    Prat           = 10     # $a_rT_0^4/P_0$
-    Crat           = 1000   # $c/v_0$
+    prat           = 10     # $a_rT_0^4/P_0$
+    crat           = 1000   # $c/v_0$
     n_frequency    = 2      # two frequency groups
     frequency_min  = -10    # boundary of the two groups at $\nu=10 k_BT_0/h$
 ```
