@@ -107,3 +107,7 @@ void Tracer(MeshBlock *pmb, const Real time, const Real dt, const AthenaArray<Re
 ```
 
 Note that this function ignores primitive inputs, which at this stage lag behind the conserved quantities. Here we are not interested in explicitly time-evolving a smooth differential equation, which normally involves using the given primitives as these were the ones used to calculate fluxes, but rather in modifying variables based on the newly obtained (via adding flux divergences to conserved variables) state of the system.
+
+
+### Note on flux calculation
+The passive scalar module uses the mass flux calculated from the Riemann Solver. This is a natural choice when the passive scalar is coupled with hydrodynamics. However, it may behave unintuitively when hydrodynamics is treated as background (`<hydro> active = background` in the input file). Even in this case, the code uses the flux from the Riemann Solver, which may be different from the velocity field specified if the underlying hydrodynamic field is not in a steady state. For example, if there is non-zero pressure gradient in the background fluid, there can be non-zero mass flux even when the velocity is all set to zero.
