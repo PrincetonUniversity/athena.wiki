@@ -1,7 +1,7 @@
 ### Turbulence Driver
 The turbulence driver will generate velocity perturbation in the Fourier space and add to the velocity field by taking the inverse [[FFT]]. 
 
-There are three types of driving controlled by the parameter `turb_flag` (must be set in the input file under the `<problem>` block):
+There are three types of driving controlled by the parameter `turb_flag`. The flag can be set in the input file under the `<turbulence>` block and will be read in the `Mesh` constructor (default is 0).
 * `turb_flag=1`: perturbation is only added at the beginning of the simulation (decaying turbulence). `dedt` in this case sets the total kinetic energy.
 * `turb_flag=2`: perturbation is added with an interval set by a user by `dtdrive` (impulsive driving).
 * `turb_flag=3`: perturbation is added continuously with an interval of the simulation time step `dt` (continuous driving). 
@@ -23,7 +23,7 @@ For driven turbulence (`turb_flag=2` and `3`), `dedt` denotes the energy injecti
 ### Example
 
     > ./configure.py --prob=turb -fft
-    > ./athena -i ../inputs/hydro/athinput.turb problem/turb_flag=[1,2,3]
+    > ./athena -i ../inputs/hydro/athinput.turb turbulence/turb_flag=[1,2,3]
 
 The time evolution of kinetic energy for different `turb_flag` (`f_shear=0.5`, `dtdrive=0.1`, `tcorr=0.5`):
 
