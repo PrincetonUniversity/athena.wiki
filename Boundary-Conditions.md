@@ -20,7 +20,7 @@ The following flags are available:
 
 For cylindrical- and spherical-like coordinates one often has the azimuthal angle run from 0 to 2π with periodic boundaries. In addition, spherical-like coordinates often have the polar angle run from 0 to π with polar boundaries. See the next section for restrictions on polar boundary conditions.
 
-Note that the 'reflecting' boundary reflects the normal component of magnetic fields. This is consistent only when the normal field at the boundary is zero and may behave different from your expectation. There are other types of "reflecting" boundaries (see discussion [#630](https://github.com/PrincetonUniversity/athena/issues/630) for example), and we encourage users to implement their own user-defined boundary functions according to their need.
+Note that the `reflecting` boundary implemented in Athena++ reflects the normal components of all vectors including magnetic fields. This is consistent only when the normal face field at the boundary is zero and may behave different from your expectation. There are other types of "reflecting" boundaries (see discussion [#630](https://github.com/PrincetonUniversity/athena/issues/630) for example), and we encourage users to implement their own user-defined boundary functions according to their need.
 
 
 ### Polar Boundary Conditions
