@@ -20,6 +20,9 @@ The following flags are available:
 
 For cylindrical- and spherical-like coordinates one often has the azimuthal angle run from 0 to 2π with periodic boundaries. In addition, spherical-like coordinates often have the polar angle run from 0 to π with polar boundaries. See the next section for restrictions on polar boundary conditions.
 
+Note that the 'reflecting' boundary reflects the normal component of magnetic fields. This is consistent only when the normal field at the boundary is zero and may behave different from your expectation. There are other types of "reflecting" boundaries (see discussion [#630](https://github.com/PrincetonUniversity/athena/issues/630) for example), and we encourage users to implement their own user-defined boundary functions according to their need.
+
+
 ### Polar Boundary Conditions
 While Athena++ supports having a reflecting wall or even outflow conditions along the polar axes in spherical-like coordinates, it also supports physically connecting the domain across the axes, allowing fluid to flow from one side to the other with no artificial boundary. This is done by specifying either `polar` or `polar_wedge` as the boundary condition for the polar (`x2`) angle. The following restrictions affect these modes:
 * `polar`:
