@@ -15,6 +15,9 @@ To select a coordinate system, configure the code with the `--coord [coord]` opt
 ```
 The names of coordinate systems are corresponding to the file names in `src/coordinates`, and are listed in the help message (use the `-h` option).
 
+#### 1D Polar Coordinates
+Spherically symmetric problems should be solved in 1D with `--coord=spherical_polar`, in which case the `x2` limits of the mesh should be made symmetric about $\pi/2$. Non-zero polar and azimuthal velocities are not supported in 1D, and the corresponding momenta should be initialized to zero in the problem generator file.
+
 #### 2D Polar Coordinates
 Note, if a complete circular mesh in 2D is desired, the appropriate choice for the coordinate system is `--coord=cylindrical`, **not** `spherical_polar`. The `x2` polar angle coordinate is strictly limited to the $[0,\ \pi]$ range in both 2D and 3D spherical-polar coordinates. The `x2` azimuthal angle coordinate can take on any value in $[0,\ 2\pi]$ for the cylindrical coordinate system in 2D and 3D.
 
