@@ -53,7 +53,7 @@ The linear-wave propagation test on a single core without magnetic fields using 
 ##### Example 2:
 The Orszag-Tang test (a typical 2D MHD test problem) in parallel using MPI on IBM BlueGene/Q, for debugging:
 
-    > python configure.py --prob orszag-tang -b --flux hlld --cxx bgxl -mpi -d
+    > python configure.py --prob orszag_tang -b --flux hlld --cxx bgxl -mpi -d
 
 ##### Example 3:
 An MHD torus problem (similar to Stone & Pringle 2001) in spherical-polar coordinates, with hybrid parallelization and HDF5 output, using the Intel C++ Compiler.
