@@ -173,7 +173,7 @@ void Mesh::InitUserMeshData(ParameterInput *pin)
   return;
 }
 ```
-Then these data can be used from other functions that can see the Mesh class. These data are automatically saved and loaded when the simulation is restarted. However, note that only the data on the master node (rank 0) is written in the restarting file, and it is users' responsibility to maintain consistency between nodes.
+Then these data can be used from other functions that can see the Mesh class. These data are automatically saved and loaded when the simulation is restarted. However, note that only the user-defined Mesh data on the master node (rank 0) is written in the restarting file, and it is users' responsibility to maintain consistency between nodes.
 
 Similarly, in order to allocate a 3D integer array in MeshBlocks, write:
 ```c++
