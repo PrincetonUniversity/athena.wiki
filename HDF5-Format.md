@@ -90,14 +90,36 @@ CC=mpicc ./configure --enable-parallel ...
 ```
 A POSIX compliant file system and an MPI library with MPI-I/O are requirements for Parallel HDF5. A parallel file system is necessary for good performance. To check if an installed HDF5 library was linked with the MPI library, check the output of `h5cc -showconfig`.  
 
-On the Princeton University [Research Computing (RC) clusters](https://researchcomputing.princeton.edu/systems-and-services/available-systems), the following compilers and libraries are currently recommended for compiling Athena++ with MPI and Parallel HDF5:
-```
-intel/18.0/64/18.0.2.199
-intel-mpi/intel/2018.2/64
-hdf5/intel-17.0/intel-mpi/1.10.0
-```
-They are loaded using the [Environment Modules](http://modules.sourceforge.net/) package via `module load intel-mpi/intel/2018.2/64`, for example.
+### Princeton Research Computing clusters
+On the Princeton University [Research Computing (RC) clusters](https://researchcomputing.princeton.edu/systems-and-services/available-systems), there are a few currently recommended compiler and library settings for compiling Athena++ with MPI and Parallel HDF5:
 
-Note, there is no need to load an HDF5 module for serial HDF5 on the RC clusters; the library is already loaded in the compiler and linker search paths.
+- Intel OneAPI + OpenMPI (best overall for Intel hardware)
+```
+module load anaconda3/2024.10
+module load intel-tbb/2021.13 intel-rt/2024.2 intel/2024.2
+module load intel-oneapi/2024.2
+module load openmpi/oneapi-2024.2/4.1.8
+module load hdf5/oneapi-2024.2/openmpi-4.1.6/1.14.4
+```
+- Intel OneAPI + IntelMPI (less stable/reliable; seems to be better for communication/IO bound sims when it works)
+```
+module load anaconda3/2024.10
+module load intel-tbb/2021.13 intel-rt/2024.2 intel/2024.2
+module load intel-oneapi/2024.2
+module load intel-mpi/oneapi/2021.13
+module load hdf5/oneapi-2024.2/intel-mpi/1.14.4
+```
+- GCC + OpenMPI (less optimized, compiles faster, works on all RC hardware)
+```
+module load anaconda3/2024.10
+module load openmpi/gcc/4.1.6
+module load hdf5/gcc/openmpi-4.1.6/1.14.4
+```
 
-*Last updated on 6/9/18*
+They are loaded using the [Environment Modules](http://modules.sourceforge.net/) package via `module load intel/2024.2`, for example, and the `anaconda3/2024.10` is just to have a more featureful Python setup, which is necessary for the vis scripts. 
+
+There is a default serial HDF5 on the RC clusters, but it is still recommended to load an HDF5 module that was compiled with the same compiler you are using to compile Athena++.
+
+[Matt Coleman](https://researchcomputing.princeton.edu/about/people-directory/matt-coleman) is currently the point of contact for issues related to running Athena++ on Princeton Research Computing's clusters.
+
+*Last updated on 8/1/2025*
