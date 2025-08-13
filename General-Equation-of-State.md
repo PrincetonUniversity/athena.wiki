@@ -1,6 +1,6 @@
 ### General Equation of State
 
-In addition to isothermal and adiabatic equations of state (EOS), Athena++ has the capability of utilizing more general/realistic EOS (MHD is not currently supported). Currently, two general EOS options have been implemented `general/hydrogen` and `general/eos_table`. These options are specified at configuration, e.g.:
+In addition to isothermal and adiabatic equations of state (EOS), Athena++ has the capability of utilizing more general/realistic EOS. Currently, two general EOS options have been implemented and are officially supported `general/hydrogen` and `general/eos_table`. These options are specified at configuration, e.g.:
 
     > python configure.py --prob shock_tube --eos general/hydrogen
 
@@ -138,3 +138,7 @@ Here is the output of the EOS test with the the above example table saved as `te
     zone-cycles/cpu_second = 0
 
 where we have inputted `1.0e0` via `stdin` for both density and internal energy for the first input loop. `PErr` is the relative error of `SimpleEgas(rho, SimplePres(rho, egas))`.
+
+### Custom Equations of State
+
+A custom/user Equation of State can be added to the `src/eos/general` directory (see e.g., [Prasanna et al. 2022](https://ui.adsabs.harvard.edu/abs/2022MNRAS.517.3008P/abstract)), although it's not "officially" supported due to the ease of which one can make a mistake when doing so. To add a new EOS, one must add a new `.cpp` file to `src/eos/general` (e.g., `new_eos.cpp`), modify the `configure.py` script at the block of code starting with the comment `# --eos=[name] argument` to include the new EOS as an option (e.g., `general/new_eos`), and then specify that EOS when configuring (e.g., `--eos general/new_eos`).
