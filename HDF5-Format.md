@@ -1,4 +1,4 @@
-Athena++ uses its own HDF5 format when writing `.athdf` files. Below are the full specifications of the file format within the HDF5 framework. Both 32-bit and 64-bit numeric datatypes (ints and floats) are used, and they are always stored in big-endian order. "Strings" here refer to variable length char arrays with at most 20 characters (excluding terminating null).
+Athena++ uses its own HDF5 format when writing `.athdf` files. Below are the full specifications of the file format within the HDF5 framework. Both 32-bit and 64-bit numeric datatypes (ints and floats) are used, and they are always stored in big-endian order. "Strings" here refer to variable length char arrays with at most 20 characters (excluding terminating null). In the code the data type is `h5out_t` and the mesh floating point data (e.g. `Time`, `x1v`) has type `mesh_t`. The value of `h5out_t` is set by the `data_format` (see [outputs](https://github.com/PrincetonUniversity/athena/wiki/Outputs)) whose default value is 32 bit floats, unless `-h5double` was specified at compile time, in which case it defaults to 64 bit floats.
 
 ### File-level attributes
 
