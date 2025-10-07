@@ -15,7 +15,9 @@ Data output in Athena++ is controlled by the `<output[n]>` blocks in the input f
 * `variable` (depends; mandatory, except for `.rst` and `.hst`): output variable (see below)
 * `dt` (dt or dcycle is mandatory) : time interval between outputs
 * `dcycle` (dt or dcycle is mandatory) : cycle interval between outputs
-* `data_format` (optional; used only for `.tab` and `.hst`) : format specifier string used for writing data (e.g. `%12.5e`)
+* `data_format` (optional) : For`.tab` and `.hst` format specifier string used for writing data (e.g. `%12.5e`); for `.athdf` output data type (e.g. `fp32`, `fp64`, `u8`, `u16`).
+* `vmin` (depends; mandatory and only used for `.athdf` when `data_format` is some kind of unsigned int.): Sets the max value
+* `vmin` (depends; mandatory and only used for `.athdf` when `data_format` is some kind of unsigned int.): Sets the min value
 * `id` (optional) : output ID string used in file names (default = `out[n]`)
 * `x[1,2,3]_slice` (optional) : sliced output at specified position
 * `x[1,2,3]_sum` (optional) : summed output along axis (default = `false`)
@@ -78,7 +80,7 @@ Athena++ can output files formatted according to the HDF5 (Hierarchical Data For
 
 This output generates two files per output timestep: `.athdf` and `.athdf.xdmf`. The `.athdf` file is HDF5 and contains the data. The `.athdf.xdmf` (eXtensible Data Model and Format) file is an auxiliary file containing a description of the data structure stored in the `.athdf` file. This file is used when visualizing the results using VisIt or ParaView. Also, [[yt|http://yt-project.org/]] supports the Athena++ HDF5 output.
 
-In order to enable this option, the HDF5 library is needed and the code must be configured with the `-hdf5` option. Also note that a parallel version of the HDF5 library is required for parallel simulations with MPI. By default, the floating point output data is written in 32-bit single precision, corresponding to type `H5T_NATIVE_FLOAT`. To create `H5T_NATIVE_DOUBLE` double precision output, use `-h5double` when configuring. 
+In order to enable this option, the HDF5 library is needed and the code must be configured with the `-hdf5` option. Also note that a parallel version of the HDF5 library is required for parallel simulations with MPI. By default, the floating point output data is written in 32-bit single precision, corresponding to type `H5T_NATIVE_FLOAT`. Setting the flag `-h5double` when configuring sets `H5T_NATIVE_DOUBLE` to the default value. The output type can be set in the input file with the `data_format` field. Options for `data_format` are floats of 16, 32, 64, 128 bit length and unsigned integers of 8, 16, 32, 64 bit length. They are typically specified in the form of <prefix><bits>. Floating-point prefixe options are `f`, `fp`, `float` (e.g. `float32`). Unsigned integer prefixes are `u`, `uint` (e.g. `uint8`). Additionally, `half`=`f16`, `float`=`f32`, `double`=`f64`, `quad`=`f128` and `uint`=`u32`, `ulong`=`u64`. Note that not all compilers (and HDF5 configurations) support all these options, in particular `f16` is typically not included with the standard HDF5 configuration settings.
 
 HDF5 files are self-describing, rather than adhering to a single, exact layout. One can view the structure using a tool like [[HDFView|https://portal.hdfgroup.org/display/support/Download+HDFView]] provided by the HDF Group. Athena++ has its own particular [[HDF5 format|HDF5-Format]].
 
