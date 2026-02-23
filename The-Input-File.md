@@ -50,11 +50,16 @@ White space after the parameter name, after the `=`, and before the `#` characte
     * `rkl1` : first-order accurate RKL1 algorithm
     * `rkl2` (*default*) : second-order accurate RKL2 algorithm
   * `xorder` (optional) : method for spatial reconstruction. Choices:
-    * `2` (*default*) : Piecewise Linear Method (PLM) applied to primitive variables
+    * `2` (*default*) : Piecewise Linear Method (PLM) with the van-Leer limiter applied to primitive variables
     * `2c` : PLM applied to characteristic variables
-    * `3`: Piecewise Parabolic Method (PPM) applied to primitive variables
-    * `3c`: PPM applied to characteristic variables
+    * `2m` : PLM with the minmod limiter applied to primitive variables (for robustness)
+    * `2mc` : PLM with the minmod limiter applied to characteristic variables (for robustness)
+    * `3` : Piecewise Parabolic Method (PPM) with the extrema-preserving limiter applied to primitive variables
+    * `3c` : PPM applied to characteristic variables
+    * `3f` : Classical PPM (Colella & Woodward 1984) applied to primitive variables (for better performance)
     * `4` or `4c`: Enable transverse terms. PPM applied to primitive or characteristic variables, respectively. See [[High-Order Methods]] for more details. 
+    * `wenoz` : WENO-Z (Borges et al. 2006)
+    * `wenomz` : WENO-MZ (Wang et al. 2024)
   * `ncycle_out` (optional) : interval for writing summary info to stdout. Choices:
     * `1` (*default*) : write out every cycle
     * `0` : suppresses all except final cycle summary info
