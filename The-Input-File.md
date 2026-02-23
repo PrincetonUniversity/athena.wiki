@@ -49,7 +49,7 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * `sts_integrator` (optional, if using [[Super-Time-Stepping]]) : STS integration algorithm. Choices:
     * `rkl1` : first-order accurate RKL1 algorithm
     * `rkl2` (*default*) : second-order accurate RKL2 algorithm
-  * `xorder` (optional) : method for spatial reconstruction. Choices:
+  * `xorder` (optional) : method for spatial reconstruction. Note that the code has to be configured with NGHOST >=3 for the third order schemes and WENO methods. Choices:
     * `2` (*default*) : Piecewise Linear Method (PLM) with the van-Leer limiter applied to primitive variables
     * `2c` : PLM applied to characteristic variables
     * `2m` : PLM with the minmod limiter applied to primitive variables (for robustness)
