@@ -124,7 +124,7 @@ You can set the radiation field to be constant in time. This simplest choice giv
 ## Six-ray
 In the six-ray approximation, the radiation field is calculated by ray tracing and averaged over the six directions along the Cartesian axes. The incident radiation field is assumed to come from the edge of the computational domain along each ray. We allow the incident radiation field to be separately specified in different directions by the user, and thus the six-ray method can also be used in calculating PDR structures.
 
-Currently, the six-ray radiation is only compatible with the [GOW17](#GOW17) chemical network, and not the general [KIDA](#KIDA) network. Since the six-ray assume the incident radiation field comes from the physical boundary, it is currently compatible with outflow, reflective, and user-specified boundary conditions, but not the periodic boundary condition.
+Currently, the six-ray radiation is only compatible with the [GOW17](#GOW17) chemical network, and not the general [KIDA](#KIDA) network. Since the six-ray assume the incident radiation field comes from the physical boundary, it is currently compatible with periodic, outflow, reflective, and user-specified boundary conditions.
 
 
 
