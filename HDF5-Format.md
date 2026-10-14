@@ -1,4 +1,8 @@
-Athena++ uses its own HDF5 format when writing `.athdf` files. Below are the full specifications of the file format within the HDF5 framework. Both 32-bit and 64-bit numeric datatypes (ints and floats) are used, and they are always stored in big-endian order. "Strings" here refer to variable length char arrays with at most 20 characters (excluding terminating null). In the code the data type is `h5out_t` and the mesh floating point data (e.g. `Time`, `x1v`) has type `mesh_t`, which is the same as `h5out_t` for 32-bit and wider floats, and is the default floating point output type (32-bit, or 64-bit with `-h5double`) for `f16` and unsigned integer data. The value of `h5out_t` is set by the `data_format` (see [outputs](https://github.com/PrincetonUniversity/athena/wiki/Outputs)) whose default value is 32 bit floats, unless `-h5double` was specified at compile time, in which case it defaults to 64 bit floats.
+Athena++ uses its own HDF5 format when writing `.athdf` files. Below are the full specifications of the file format within the HDF5 framework. Integers are stored as 32-bit or 64-bit big-endian ints. Floating point values are stored in the native byte order of the machine that wrote the file (little-endian on x86 and arm64); HDF5 converts byte order when reading, so files are portable between machines. "Strings" here refer to variable length char arrays with at most 20 characters (excluding terminating null).
+
+Two types below depend on the output settings:
+- The **data type** of the cell-centered datasets is set by `data_format` (see [[Outputs]]): 32-bit floats by default, or 64-bit floats if `-h5double` was specified at compile time. It can also be a 16-, 32-, 64-, or 128-bit float or an 8-, 16-, 32-, or 64-bit unsigned int. In the code this is `h5out_t`.
+- The **mesh float type** of `Time`, `RootGridX1`/`X2`/`X3`, and the coordinate datasets is the same as the data type for 32-bit and wider floats, and is the default floating point type (32-bit, or 64-bit with `-h5double`) for 16-bit float and unsigned int data. In the code this is `mesh_t`.
 
 ### File-level attributes
 
@@ -6,13 +10,13 @@ Athena++ uses its own HDF5 format when writing `.athdf` files. Below are the ful
   - scalar 32-bit int
   - cycle number at which file is written
 - `Time`
-  - scalar 64-bit float
+  - scalar of the mesh float type
   - simulation time at which file is written
 - `Coordinates`
   - scalar string
   - name of coordinate system (matches configure option and `.cpp` file)
 - `RootGridX1`/`RootGridX2`/`RootGridX3`
-  - triples of 64-bit floats
+  - triples of the mesh float type
   - minimum, maximum, and geometric ratio in x1/x2/x3-direction
 - `RootGridSize`
   - triple of 32-bit ints
@@ -52,14 +56,14 @@ Let "NBlocks" be the value of the `NumMeshBlocks` attribute. Let "nx1," "nx2," a
   - For each MeshBlock, the offsets in the x1-, x2-, and x3-directions from the minimum edge of the grid
   - Counting is done as though entire grid is at the refinement level of the MeshBlock in question
 - `x1f`/`x2f`/`x3f`
-  - (NBlocks)&times;(nx1/nx2/nx3+1) array of 32-bit floats
+  - (NBlocks)&times;(nx1/nx2/nx3+1) array of the mesh float type
   - Values of interface locations along x1/x2/x3-direction
 - `x1v`/`x2v`/`x3v`
-  - (NBlocks)&times;(nx1/nx2/nx3) array of 32-bit floats
+  - (NBlocks)&times;(nx1/nx2/nx3) array of the mesh float type
   - Values of cell centers along x1/x2/x3-direction
 - Cell-centered datasets
   - One for each entry in `DatasetNames`
-  - Each one is an (NVars)&times;(NBlocks)&times;(nx3)&times;(nx2)&times;(nx1) array of 32-bit floats
+  - Each one is an (NVars)&times;(NBlocks)&times;(nx3)&times;(nx2)&times;(nx1) array of the data type
   - NVars varies between datasets and is given by corresponding entry in `NumVariables`
 
 ### Names of quantities
