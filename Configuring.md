@@ -23,6 +23,7 @@ The following option flags are available. `--option [...]` means a parameter is 
 * `-hdf5` : enable HDF5 Output (requires the HDF5 library)
 * `--hdf5_path [path]` : path to HDF5 libraries
 * `-h5double` : write HDF5 floating point output as `H5T_NATIVE_DOUBLE` (default is `H5T_NATIVE_REAL`)
+* `-fp16` : enable half precision HDF5 output (`data_format = f16`); requires a compiler with a 16-bit float type and HDF5 >= 1.14.4 built with `_Float16` support (see [[Outputs]])
 * `-fft` : enable FFT capabilities (requires the FFTW library)
 * `--fftw_path [path]` : path to FFTW libraries
 * `--grav [grav_solver]` : select a self-gravity solver
