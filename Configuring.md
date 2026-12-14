@@ -30,7 +30,7 @@ The following option flags are available. `--option [...]` means a parameter is 
 * `--cxx [compiler]` : select a C++ compiler and predefined compiler flags (works with or without `-mpi`)
 * `--ccmd [compiler command]` : set a compiler command overriding `--cxx` (when `-mpi` is not used)
 * `--mpiccmd [compiler command]` : set a compiler command overriding `--cxx` and `-mpi` wrapper compiler syntax
-* `--cflag="[compiler flags]"` : add additional flags to be given to compiler (appended, allowing for previous flags to be overridden) 
+* `--cflag="[compiler flags]"` : add additional flags to be given to compiler (appended, allowing for previous flags to be overridden; can be given more than once, and the values are appended in order)
 * `--include [path]` : use `-Ipath` when compiling object files
 * `--lib_path [path]` : use `-Lpath` when linking binary executable
 * `--lib [library]` : use `-llibrary` when linking binary executable
